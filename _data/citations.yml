@@ -1,7 +1,7 @@
 metadata:
-  last_changed: '2026-11-23'
-  last_checked: '2026-11-24'
-  last_updated: '2026-11-24'
+  last_changed: '2026-12-04'
+  last_checked: '2026-12-04'
+  last_updated: '2026-12-04'
   paper_count: 23
 papers:
   h7hvzUEAAAAJ:2osOgNQ5qMEC:
@@ -9,7 +9,7 @@ papers:
     title: Evolutionary competitive multitasking optimization via improved adaptive differential evolution
     year: '2023'
   h7hvzUEAAAAJ:5nxA0vEk-isC:
-    citations: 0
+    citations: 1
     title: Topology-Guided Knowledge Transfer for Multiobjective Multitask Optimization
     year: '2026'
   h7hvzUEAAAAJ:8k81kl-MbHgC:
@@ -17,7 +17,7 @@ papers:
     title: 'From Consistency to Collaborative Discovery: MFEA-CoD for Multitask Novelty Search'
     year: '2026'
   h7hvzUEAAAAJ:9yKSN-GCB0IC:
-    citations: 81
+    citations: 82
     title: Deep reinforcement learning assisted co-evolutionary differential evolution for constrained optimization
     year: '2023'
   h7hvzUEAAAAJ:IjCSPb-OGe4C:
@@ -41,19 +41,19 @@ papers:
     title: A competitive and cooperative evolutionary framework for ensemble of constraint handling techniques
     year: '2024'
   h7hvzUEAAAAJ:UeHWp8X0CEIC:
-    citations: 48
+    citations: 50
     title: 'MToP: A MATLAB benchmarking platform for evolutionary multitasking'
     year: '2026'
   h7hvzUEAAAAJ:UebtZRa9Y70C:
-    citations: 3
+    citations: 4
     title: Multiobjective multitask optimization with manifold structure-driven knowledge transfer
     year: '2026'
   h7hvzUEAAAAJ:W7OEmFMy1HYC:
-    citations: 26
+    citations: 27
     title: Constrained multitasking optimization via co-evolution and domain adaptation
     year: '2024'
   h7hvzUEAAAAJ:WF5omc3nYNoC:
-    citations: 45
+    citations: 46
     title: A diversity-enhanced tri-stage framework for constrained multi-objective optimization
     year: '2024'
   h7hvzUEAAAAJ:Y0pCki6q_DkC:
@@ -65,7 +65,7 @@ papers:
     title: Multitask differential evolution with adaptive dual knowledge transfer
     year: '2024'
   h7hvzUEAAAAJ:_FxGoFyzp5QC:
-    citations: 32
+    citations: 33
     title: Multiobjective multitask optimization via diversity-and convergence-oriented knowledge transfer
     year: '2025'
   h7hvzUEAAAAJ:d1gkVwhDpl0C:
@@ -77,15 +77,15 @@ papers:
     title: Transfer task-averaged natural gradient for efficient many-task optimization
     year: '2024'
   h7hvzUEAAAAJ:hqOjcs7Dif8C:
-    citations: 0
+    citations: 1
     title: Ensemble of Transfer Techniques via Adaptive Resource Allocation for Multiobjective Multitask Optimization
     year: '2026'
   h7hvzUEAAAAJ:qjMakFHDy7sC:
-    citations: 103
+    citations: 104
     title: Multitasking optimization via an adaptive solver multitasking evolutionary framework
     year: '2023'
   h7hvzUEAAAAJ:roLk4NBRz8UC:
-    citations: 5
+    citations: 6
     title: Progressive auto-encoding for domain adaptation in evolutionary multi-task optimization
     year: '2025'
   h7hvzUEAAAAJ:ufrVoPGSRksC:
@@ -93,6 +93,6 @@ papers:
     title: 'Evolutionary competitive multiobjective multitasking: One-pass optimization of heterogeneous pareto solutions'
     year: '2025'
   h7hvzUEAAAAJ:zYLM7Y9cAGgC:
-    citations: 70
+    citations: 72
     title: Multiobjective multitask optimization with multiple knowledge types and transfer adaptation
     year: '2024'
