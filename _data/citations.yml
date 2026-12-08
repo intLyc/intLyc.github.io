@@ -1,13 +1,17 @@
 metadata:
-  last_changed: '2026-12-04'
-  last_checked: '2026-12-05'
-  last_updated: '2026-12-05'
-  paper_count: 23
+  last_changed: '2026-12-08'
+  last_checked: '2026-12-08'
+  last_updated: '2026-12-08'
+  paper_count: 24
 papers:
   h7hvzUEAAAAJ:2osOgNQ5qMEC:
     citations: 30
     title: Evolutionary competitive multitasking optimization via improved adaptive differential evolution
     year: '2023'
+  h7hvzUEAAAAJ:3fE2CSJIrl8C:
+    citations: 1
+    title: '进化多任务优化综述: 技术进展, 问题分类及应用'
+    year: '2026'
   h7hvzUEAAAAJ:5nxA0vEk-isC:
     citations: 1
     title: Topology-Guided Knowledge Transfer for Multiobjective Multitask Optimization
