@@ -1,8 +1,8 @@
 metadata:
-  last_changed: '2026-12-08'
+  last_changed: '2026-12-10'
   last_checked: '2026-12-10'
   last_updated: '2026-12-10'
-  paper_count: 24
+  paper_count: 25
 papers:
   h7hvzUEAAAAJ:2osOgNQ5qMEC:
     citations: 30
@@ -83,6 +83,10 @@ papers:
   h7hvzUEAAAAJ:hqOjcs7Dif8C:
     citations: 1
     title: Ensemble of Transfer Techniques via Adaptive Resource Allocation for Multiobjective Multitask Optimization
+    year: '2026'
+  h7hvzUEAAAAJ:kNdYIx-mwKoC:
+    citations: 1
+    title: Residual Optimal Transport-Based Experts Collaboration Towards Modality-Aware Infrared-Visible Object Detection
     year: '2026'
   h7hvzUEAAAAJ:qjMakFHDy7sC:
     citations: 104
