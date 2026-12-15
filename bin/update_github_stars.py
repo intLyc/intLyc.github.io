@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch total stars for the user's original repositories."""
+"""Refresh repository cards and total stars from the same GitHub snapshot."""
 
 import json
 import os
@@ -63,13 +63,20 @@ def main() -> None:
     if not original_repositories:
         raise DataValidationError(f"GitHub returned no original repositories for {owner}")
 
-    stars: list[int] = []
+    projects: dict[str, dict[str, object]] = {}
+    total = 0
     for repository in original_repositories:
+        name = repository.get("name")
+        if not isinstance(name, str) or not name.strip() or name in projects:
+            raise DataValidationError(f"invalid or duplicate repository name: {name!r}")
         count = repository.get("stargazers_count")
         if isinstance(count, bool) or not isinstance(count, int) or count < 0:
             raise DataValidationError(f"invalid stargazers_count: {count!r}")
-        stars.append(count)
-    total = sum(stars)
+        projects[name] = {"stars": count}
+        language = repository.get("language")
+        if isinstance(language, str) and language.strip():
+            projects[name]["language"] = language.strip()
+        total += count
 
     out = {
         "metadata": {
@@ -78,6 +85,7 @@ def main() -> None:
             "owner": owner,
             "repository_count": len(original_repositories),
         },
+        "repositories": projects,
         "total_stars": total,
     }
     atomic_dump_yaml(OUTPUT_FILE, out)

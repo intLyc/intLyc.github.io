@@ -1,6 +1,55 @@
 metadata:
   excluded_forks: 3
-  last_updated: '2026-08-09'
+  last_updated: '2026-12-15'
   owner: intLyc
   repository_count: 16
-total_stars: 255
+repositories:
+  CCEF-ECHT:
+    language: MATLAB
+    stars: 1
+  CMO-MTO:
+    language: MATLAB
+    stars: 4
+  CMTO-Benchmark:
+    language: MATLAB
+    stars: 3
+  MES-RET:
+    language: Python
+    stars: 1
+  MTDE-MKTA:
+    language: MATLAB
+    stars: 3
+  MTEA-D-TSD:
+    language: MATLAB
+    stars: 3
+  MTEA-DCK:
+    language: MATLAB
+    stars: 3
+  MTEA-SaO:
+    language: MATLAB
+    stars: 3
+  MTES-KG:
+    language: MATLAB
+    stars: 2
+  MTO-Platform:
+    language: MATLAB
+    stars: 214
+  MTSRA:
+    language: MATLAB
+    stars: 7
+  ParkingLot-System:
+    language: HTML
+    stars: 19
+  TNG-NES:
+    language: MATLAB
+    stars: 2
+  Undergraduate-Courses:
+    language: C++
+    stars: 1
+  intLyc.github.io:
+    language: Python
+    stars: 0
+  pyemt:
+    language: Python
+    stars: 0
+total_stars: 266

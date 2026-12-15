@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- Each section is a 1200 x 630 still for assets/share/. Open with #about, #publications or #repositories. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Yanchi Li | Link previews</title>
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #191f38;
+        font:
+          500 32px/1.35 "Source Sans 3",
+          sans-serif;
+      }
+      section {
+        --accent: #545ac7;
+        --tint: #efeeff;
+        --flare: #ffdbf3;
+        position: relative;
+        isolation: isolate;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 82px;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 94% 2%, var(--flare), transparent 42%),
+          linear-gradient(115deg, #fff 0%, var(--tint) 96%);
+      }
+      section::before {
+        content: "";
+        z-index: -1;
+        position: absolute;
+        inset: 0 -5% 0 24%;
+        background: url("../assets/img/landscape.svg") center / 100% 87%
+          no-repeat;
+        opacity: 0.68;
+      }
+      body:has(:target) section:not(:target) {
+        display: none;
+      }
+      #publications {
+        --tint: #edefff;
+        --flare: #e2d5ff;
+      }
+      #repositories {
+        --tint: #def7f6;
+        --flare: #d8f2ff;
+        --accent: #157d79;
+      }
+      header,
+      footer {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        gap: 22px;
+      }
+      header {
+        top: 64px;
+        font-size: 34px;
+      }
+      header img {
+        width: 60px;
+      }
+      footer {
+        bottom: 60px;
+        color: var(--accent);
+        font-size: 29px;
+        gap: 15px;
+      }
+      footer::before {
+        content: "";
+        width: 44px;
+        height: 3px;
+        background: currentColor;
+      }
+      h1 {
+        margin: 0;
+        font:
+          600 98px/1.04 "Source Serif 4",
+          serif;
+        letter-spacing: -0.055em;
+      }
+      #about h1 {
+        font-size: 110px;
+      }
+      h1 span {
+        display: inline-block;
+        vertical-align: middle;
+        font:
+          500 46px "Songti SC",
+          serif;
+        letter-spacing: 0.07em;
+        color: #55607c;
+      }
+      p {
+        font-size: 37px;
+        max-width: 680px;
+        margin: 24px 0 0;
+        letter-spacing: -0.012em;
+        color: #4d5874;
+      }
+      .art {
+        display: block;
+        position: absolute;
+        right: 68px;
+        width: 390px;
+      }
+      #about .art {
+        width: 314px;
+        right: 104px;
+        aspect-ratio: 0.87;
+        object-fit: cover;
+        filter: brightness(1.08);
+        border-radius: 32px;
+        border: 8px solid white;
+        box-shadow: 0 20px 48px #30326324;
+      }
+      #publications .art {
+        width: 398px;
+        right: 65px;
+      }
+      #repositories .art {
+        width: 422px;
+        right: 48px;
+        transform: rotate(4deg);
+      }
+    </style>
+  </head>
+  <body>
+    <section id="about">
+      <header><img src="../assets/img/yl-favicon.svg" alt="YL" /></header>
+      <h1>Yanchi Li <span lang="zh-Hans">李延炽</span></h1>
+      <p>
+        Evolutionary multitasking, optimization<br />and reinforcement learning
+      </p>
+      <img class="art" src="../assets/img/prof_pic.jpg" alt="" />
+      <footer>intlyc.github.io</footer>
+    </section>
+    <section id="publications">
+      <header>
+        <img src="../assets/img/yl-favicon.svg" alt="" />Yanchi Li
+      </header>
+      <h1>Publications</h1>
+      <p>
+        Research on evolutionary algorithms<br />and knowledge transfer across
+        tasks
+      </p>
+      <img class="art" src="../assets/img/evolution.svg" alt="" />
+      <footer>intlyc.github.io/publications</footer>
+    </section>
+    <section id="repositories">
+      <header>
+        <img src="../assets/img/yl-favicon.svg" alt="" />Yanchi Li
+      </header>
+      <h1>Repositories</h1>
+      <p>Open-source algorithms, platforms<br />and optimization benchmarks</p>
+      <img class="art" src="../assets/img/mtop.svg" alt="" />
+      <footer>intlyc.github.io/repositories</footer>
+    </section>
+  </body>
+</html>

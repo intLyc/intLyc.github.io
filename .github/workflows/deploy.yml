@@ -13,6 +13,8 @@ on:
       - "**.liquid"
       - "**/*.md"
       - "**/*.py"
+      - "_plugins/**"
+      - "_sass/**"
       - "**/*.sh"
       - "**.yml"
       - "Gemfile"
@@ -39,6 +41,8 @@ on:
       - "**.liquid"
       - "**/*.md"
       - "**/*.py"
+      - "_plugins/**"
+      - "_sass/**"
       - "**/*.sh"
       - "**.yml"
       - "Gemfile"
@@ -83,6 +87,8 @@ jobs:
         run: python3 -m pip install --quiet pyyaml==6.0.3
       - name: Test dynamic data logic 🧪
         run: python3 -m unittest discover -s test -v
+      - name: Test publication search
+        run: npm run test:filters
       - name: Refresh GitHub stars ⭐
         id: refresh_stars
         continue-on-error: true
@@ -137,6 +143,8 @@ jobs:
           bundle exec jekyll build
       - name: Purge unused CSS 🧹
         run: npx --no-install purgecss -c purgecss.config.js
+      - name: Check built pages, share images and paper links
+        run: python3 bin/check_site.py
       - name: Add .nojekyll to built site 🧹
         run: touch _site/.nojekyll
       - name: Deploy 🚀

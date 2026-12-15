@@ -1,88 +1,151 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+{% assign socials = site.data.socials %}
+{% assign scholar_url = 'https://scholar.google.com/citations?user=' | append: socials.scholar_userid %}
+{% assign github_url = 'https://github.com/' | append: socials.github_username %}
+{% assign total_citations = 0 %}
+{% for paper in site.data.citations.papers %}
+  {% assign total_citations = total_citations | plus: paper[1].citations %}
+{% endfor %}
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width
- | minus: 30 | times: 0.25}}px, (min-width: 576px)
-      25vw, 240px"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=
-profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
+<article class="home">
+  <header class="intro">
+    <div class="home-width intro-grid">
+      <h1>
+        {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
+        <span lang="zh-Hans">{{ page.name_zh }}</span>
+      </h1>
+      <div class="intro-details">
+        <ul class="affiliations">
+          {% for position in page.affiliations %}
+            <li>
+              {% if forloop.first %}
+                {% include icon.liquid name='cap' %}
+              {% else %}
+                {% include icon.liquid name='university' %}
+              {% endif %}
+              <div>
+                <strong>{{ position.role }}</strong> <span class="affiliation-school">{{ position.university }}</span>
+                <div class="affiliation-detail">{{ position.school }} <span>{{ position.location }}</span></div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="bio">{{ content }}</div>
       </div>
-    {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2 class="section-title">News</h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2 class="section-title">
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2 class="section-title">
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">
-          <a
-            href="#"
+      {% if page.social %}
+        <div class="profile-links">
+          <button
+            type="button"
             class="al-email-protect"
             data-eu="{{ site.contact_email_user | escape }}"
             data-ed="{{ site.contact_email_domain | escape }}"
             title="Copy email address"
             aria-label="Copy email address"
-          ><i class="fa-solid fa-envelope"></i></a>
-          {% social_links %}
+          >
+            {% include icon.liquid name='mail' %} Copy email
+          </button>
+          <a href="{{ scholar_url }}">{% include icon.liquid name='scholar' %} Google Scholar</a>
+          <a href="{{ github_url }}">{% include icon.liquid name='github' %} GitHub</a>
+          <a href="https://www.researchgate.net/profile/{{ socials.research_gate_profile }}/">
+            {% include icon.liquid name='researchgate' %} ResearchGate
+          </a>
         </div>
+      {% endif %}
 
-        <div class="contact-note">{{ site.contact_note }}</div>
+      {% if page.profile.image %}
+        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+        <div class="portrait">
+          {% include figure.liquid path=profile_image_path alt=page.profile.alt loading='eager' sizes='(max-width: 700px) 112px, (max-width: 960px) 29vw, 268px' cache_bust=true %}
+        </div>
+      {% endif %}
+
+      <div class="profile-stats">
+        <a href="{{ scholar_url }}">{% include icon.liquid name='quote' %} <strong>{{ total_citations }}</strong> Citations</a>
+        <a href="{{ github_url }}">{% include icon.liquid name='star' %} <strong>{{ site.data.github.total_stars }}</strong> GitHub Stars</a>
       </div>
+    </div>
+  </header>
+
+  <div class="home-width">
+    <section class="home-section">
+      <h2 id="research-interests">Research Interests</h2>
+      <ul class="interests">
+        {% for topic in site.data.research.topics %}
+          <li>
+            <a href="{{ '/publications/' | relative_url }}?topic={{ topic.slug }}">
+              <img src="{{ topic.figure | prepend: '/assets/img/' | relative_url }}" width="160" height="100" alt="">
+              <span>{{ topic.title }}</span>
+              {% include icon.liquid name='arrow-up-right' %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% if page.selected_papers %}
+      <section class="home-section featured-papers">
+        <div class="section-heading">
+          <h2 id="selected-publications">Selected Publications</h2>
+          <a href="{{ '/publications/' | relative_url }}">All publications {% include icon.liquid name='arrow' %}</a>
+        </div>
+        {% bibliography --group_by none --template featured --query @*[selected=true]* %}
+      </section>
     {% endif %}
 
+    {% if page.announcements.enabled and site.news != blank %}
+      <section class="home-section">
+        <h2 id="news">News</h2>
+        {% assign updates = site.news | reverse %}
+        <ol class="updates">
+          {% for item in updates limit: page.announcements.limit %}
+            <li>
+              <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time>
+              <div>
+                {% if item.inline %}
+                  {{ item.content | emojify }}
+                {% else %}
+                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
+
+    {% if page.latest_posts.enabled %}
+      <section class="home-section">
+        <h2><a href="{{ '/blog/' | relative_url }}">Latest Posts</a></h2>
+        {% include latest_posts.liquid %}
+      </section>
+    {% endif %}
+    <section class="home-section">
+      <h2 id="reviewing--services">Reviewing &amp; Services</h2>
+      {% for group in page.reviewing %}
+        <div class="reviewing">
+          <h3>{{ group[0] }}</h3>
+          <ul>
+            {% for venue in group[1] %}
+              <li>{{ venue }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </section>
+
+    {% include visitors_map.liquid %}
+
+    {% if page.social %}
+      <section class="home-section contact">
+        <h2 id="contact">Contact</h2>
+        <p>{{ site.contact_note }}</p>
+        {% assign contact_email = site.contact_email_user | append: '@' | append: site.contact_email_domain %}
+        {% al_email_protect_link contact_email %}
+      </section>
+    {% endif %}
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
       {% if site.plugins contains 'al_newsletter' %}
         {% include plugins/al_newsletter_form_center_margin.liquid %}
@@ -90,8 +153,5 @@ profile_image_class sizes=sizes alt=page.profile.image
         {% include newsletter.liquid center=true %}
       {% endif %}
     {% endif %}
-
-    <!-- Visitors world map -->
-    {% include visitors_map.liquid %}
-  </article>
-</div>
+  </div>
+</article>

@@ -1,0 +1,4 @@
+{% comment %}The main pages use inline SVGs. Only load the theme's icon fonts on posts that need them.{% endcomment %}
+{% if page.layout == 'post' %}
+  {% al_icons_styles %}
+{% endif %}

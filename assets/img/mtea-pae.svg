@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" fill="none">
+  <defs>
+    <g id="source">
+      <ellipse rx="21" ry="14" stroke="#8c7ee4" stroke-width="1.6" fill="#998af0" fill-opacity=".2"/>
+      <g fill="#8270d9" stroke="#f1eeff" stroke-width="1.25">
+        <circle cx="-11" cy="-2" r="4.2"/><circle cx="1" cy="-6" r="4"/>
+        <circle cx="11" cy="1" r="4.2"/><circle cx="-4" cy="6" r="3.8"/>
+      </g>
+    </g>
+    <g id="target">
+      <ellipse rx="21" ry="14" stroke="#30aea3" stroke-width="1.6" fill="#4ccabb" fill-opacity=".2"/>
+      <path d="m-12-4 5 5-5 5-5-5ZM-4-10l5 5-5 5-5-5ZM3 0l5 5-5 5-5-5Zm8-9 5 5-5 5-5-5Z" fill="#1aa599" stroke="#e1faf3" stroke-width="1.25"/>
+    </g>
+  </defs>
+  <use href="#source" transform="translate(27 26) rotate(-22)"/>
+  <use href="#target" transform="translate(27 74) rotate(22)"/>
+  <use href="#source" transform="translate(90 38) rotate(-12)"/>
+  <use href="#target" transform="translate(90 62) rotate(12)"/>
+  <use href="#source" transform="translate(153 44) rotate(-10)"/>
+  <use href="#target" transform="translate(153 56) rotate(-10)"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 24 70 33M47 76 70 67M111 36 132 41M111 64 132 59" stroke="#a1aac6" stroke-width="1.8" stroke-dasharray="2 5"/>
+    <path d="M49 50h16m-6-6 6 6-6 6m54-6h16m-6-6 6 6-6 6" stroke="#e9934b" stroke-width="3"/>
+  </g>
+</svg>

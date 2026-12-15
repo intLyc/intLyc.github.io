@@ -1,0 +1,18 @@
+{% if entry.pdf or entry.arxiv or entry.fulltext %}
+  {% if entry.pdf %}
+    {% assign text_label = 'PDF' %}
+    {% assign text_url = entry.pdf %}
+    {% unless text_url contains '://' %}
+      {% assign text_url = text_url | prepend: '/assets/pdf/' | relative_url %}
+    {% endunless %}
+  {% elsif entry.arxiv %}
+    {% assign text_label = 'Preprint' %}
+    {% assign text_url = entry.arxiv | prepend: 'https://arxiv.org/pdf/' %}
+  {% else %}
+    {% assign text_label = 'Full text' %}
+    {% assign text_url = entry.fulltext %}
+  {% endif %}
+  <a class="{% if include.action %}paper-action {% endif %}full-text" href="{{ text_url | escape }}">
+    {% include icon.liquid name='book' %} {{ text_label }}
+  </a>
+{% endif %}

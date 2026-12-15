@@ -1,71 +1,42 @@
 ---
 ---
-<div class="row">
-  {% if site.enable_publication_thumbnails %}
-    <div class="col col-sm-2 abbr">
-      <div class="pub-num"></div>
-      {%- if entry.abbr -%}
-        {%- if site.data.venues[entry.abbr] -%}
-          {% assign venue_style = null %}
-          {% if site.data.venues[entry.abbr].color != blank %}
-            {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
-          {%- endif -%}
-          <abbr
-            class="badge rounded-pill"
-            {% if venue_style %}
-              {{ venue_style }}
-            {% endif -%}
-          >
-            {% if site.data.venues[entry.abbr].url %}
-              <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
-            {% else %}
-              <div>{{- entry.abbr -}}</div>
-            {% endif %}
-          </abbr>
-        {% else %}
-          <abbr class="badge rounded-pill">{{ entry.abbr }}</abbr>
-        {% endif %}
+{% assign paper = site.data.research.papers[entry.key] %}
+{% assign venue = site.data.venues[entry.abbr] %}
+<article id="{{ entry.key }}" class="publication-entry"
+  data-year="{{ entry.year }}" data-month="{{ entry.month | capitalize | escape }}" data-venue="{{ entry.abbr | escape }}"
+  data-alias="{{ paper.alias | escape }}" data-authors="{{ paper.authors | escape }}"
+  data-topics="{{ paper.topics | join: ' ' }}">
+  <div class="paper-index">
+    <a class="pub-num" href="#{{ entry.key }}" aria-label="Publication {{ paper.number }}" title="Link to publication {{ paper.number }}">{{ paper.number }}</a>
+    {% if entry.abbr %}
+      {% if venue.url %}
+        <a class="venue-tag" href="{{ venue.url }}">{{ entry.abbr }}</a>
+      {% else %}
+        <span class="venue-tag">{{ entry.abbr }}</span>
       {% endif %}
-      {% if entry.preview %}
-        {%- comment -%}
-          A preview may be a video file rather than an image. Rendering one through the
-          image path below produces a broken <img>, so hand it to video.liquid instead.
-          Keep this list in sync with the native-video branch of _includes/video.liquid:
-          an extension it does not recognize falls through to its <iframe> branch.
-          See alshedivat/al-folio#3564.
-        {%- endcomment -%}
-        {% assign preview_video_extensions = 'mp4,webm,ogg,mov' | split: ',' %}
-        {% assign preview_extension = entry.preview | split: '.' | last | split: '?' | first | downcase %}
-        {% if preview_video_extensions contains preview_extension %}
-          {% if entry.preview contains '://' %}
-            {% assign preview_video_path = entry.preview %}
-          {% else %}
-            {% assign preview_video_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
-          {% endif %}
-          {% include video.liquid path=preview_video_path class="preview z-depth-1 rounded" controls=true %}
-        {% elsif entry.preview contains '://' %}
-          <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
-        {% else %}
-          {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
-          {%
-            include figure.liquid
-            loading="eager"
-            path=entry_path
-            sizes = "200px"
-            class="preview z-depth-1 rounded"
-            zoomable=true
-            avoid_scaling=true
-            alt=entry.preview
-          %}
-        {% endif %}
-      {% endif %}
-    </div>
+    {% endif %}
+  </div>
+
+  {% if paper.illustration %}
+    {% assign diagram_url = paper.illustration | prepend: '/assets/img/' | relative_url %}
+    {% assign diagram_name = paper.alias | split: ' ' | first | default: entry.title %}
+    <a class="paper-diagram" href="{{ diagram_url }}" data-name="{{ diagram_name | escape }}"
+      aria-label="Enlarge diagram for {{ diagram_name | escape }}" title="Enlarge {{ diagram_name | escape }} diagram">
+      <img src="{{ diagram_url }}" width="180" height="100" loading="lazy" alt="{{ paper.caption | escape }}">
+    </a>
+  {% elsif entry.preview %}
+    {% if entry.preview contains '://' %}
+      <img class="preview" src="{{ entry.preview }}" alt="" loading="lazy">
+    {% else %}
+      {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
+      {% include figure.liquid path=entry_path class='preview' sizes='160px' alt='' loading='lazy' %}
+    {% endif %}
   {% endif %}
 
-  <!-- Entry bib key -->
-  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
-    <!-- Title -->
-    <div class="title">{{ entry.title }}</div>
+  <div class="paper-details">
+    <h3 class="title">
+      {% if entry.html %}<a href="{{ entry.html | relative_url }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}
+    </h3>
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
@@ -102,10 +73,10 @@
           {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
         {% endif %}
         {%- if author_is_self -%}
-          <em>
+          <strong class="author-self">
             {{- author.first }}
             {{ author_last_html -}}
-          </em>
+          </strong>
         {%- else -%}
           {%- if coauthor_url -%}
             <a href="{{ coauthor_url }}">
@@ -197,9 +168,7 @@
     <div class="periodical">
       {{ periodical | strip }}
     </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% if entry.note %}<div class="paper-note">{{ entry.note | strip }}</div>{% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
@@ -212,59 +181,50 @@
         <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
       {% endif %}
       {% if entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
-      {% endif %}
-      {% if entry.arxiv %}
-        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+        <a href="https://doi.org/{{ entry.doi }}" class="paper-action">DOI</a>
       {% endif %}
       {% if entry.hal %}
-        <a href="https://hal.science/{{ entry.hal }}" class="btn btn-sm z-depth-0" role="button">HAL</a>
+        <a href="https://hal.science/{{ entry.hal }}" class="paper-action">HAL</a>
       {% endif %}
       {% if entry.bibtex_show %}
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
       {% endif %}
       {% if entry.html %}
         {% if entry.html contains '://' %}
-          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button"><i class="fa-solid fa-file-lines"></i> Paper</a>
+          <a href="{{ entry.html }}" class="paper-action">{% include icon.liquid name='paper' %} Paper</a>
         {% else %}
-          <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0" role="button"><i class="fa-solid fa-file-lines"></i> Paper</a>
+          <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="paper-action">{% include icon.liquid name='paper' %} Paper</a>
         {% endif %}
       {% endif %}
-      {% if entry.pdf %}
-        {% if entry.pdf contains '://' %}
-          <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-        {% else %}
-          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
-        {% endif %}
-      {% endif %}
+      {% include full-text.liquid action=true %}
       {% if entry.supp %}
         {% if entry.supp contains '://' %}
-          <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" role="button">Supp</a>
+          <a href="{{ entry.supp }}" class="paper-action">Supp</a>
         {% else %}
-          <a href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Supp</a>
+          <a href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}" class="paper-action">Supp</a>
         {% endif %}
       {% endif %}
       {% if entry.video and site.enable_video_embedding %}
         <a class="abstract btn btn-sm z-depth-0" role="button">Video</a>
       {% elsif entry.video %}
-        <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" role="button">Video</a>
+        <a href="{{ entry.video }}" class="paper-action">Video</a>
       {% endif %}
       {% if entry.blog %}
-        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
+        <a href="{{ entry.blog }}" class="paper-action">Blog</a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button"><i class="fa-solid fa-code"></i> Code</a>
+        <a href="{{ entry.code }}" class="paper-action">{% include icon.liquid name='code' %} Code</a>
       {% endif %}
       {% assign publication_bibtex = site.data.publication_bibtex[entry.key] %}
       {% if publication_bibtex %}
         <button
           type="button"
-          class="bibtex-copy btn btn-sm z-depth-0"
+          class="paper-action bibtex-copy"
           data-bibtex-copy
           data-bibtex-target="bibtex-{{ entry.key }}"
           aria-label="Copy BibTeX citation for {{ entry.title | strip_html | escape }}"
           title="Copy BibTeX citation"
-        ><i class="fa-solid fa-copy" aria-hidden="true"></i><span class="bibtex-copy-label">BibTeX</span></button>
+        >{% include icon.liquid name='copy' %}<span class="bibtex-copy-label">BibTeX</span></button>
         <script type="text/plain" id="bibtex-{{ entry.key }}">{{ publication_bibtex }}</script>
       {% endif %}
       {% if site.enable_publication_badges.google_scholar and entry.google_scholar_id %}
@@ -286,27 +246,31 @@
         {% endif %}
         <a
           href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
-          class="btn btn-sm z-depth-0 citation-btn"
-          role="button"
+          class="citation-btn"
           title="Google Scholar citations"
-        ><i class="fa-solid fa-quote-left"></i><strong>{{ citation_count }}</strong></a>
+          aria-label="{{ citation_count }} citations on Google Scholar"
+        >
+          {% include icon.liquid name='quote' %}
+          <strong>{{ citation_count }}</strong>
+          <span>{% if citation_count == 1 %}citation{% else %}citations{% endif %}</span>
+        </a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}
-          <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button">Poster</a>
+          <a href="{{ entry.poster }}" class="paper-action">Poster</a>
         {% else %}
-          <a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Poster</a>
+          <a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}" class="paper-action">Poster</a>
         {% endif %}
       {% endif %}
       {% if entry.slides %}
         {% if entry.slides contains '://' %}
-          <a href="{{ entry.slides }}" class="btn btn-sm z-depth-0" role="button">Slides</a>
+          <a href="{{ entry.slides }}" class="paper-action">Slides</a>
         {% else %}
-          <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Slides</a>
+          <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}" class="paper-action">Slides</a>
         {% endif %}
       {% endif %}
       {% if entry.website %}
-        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
+        <a href="{{ entry.website }}" class="paper-action">Website</a>
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}
@@ -407,4 +371,4 @@
       </div>
     {% endif %}
   </div>
-</div>
+</article>

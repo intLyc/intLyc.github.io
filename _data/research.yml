@@ -1,0 +1,77 @@
+topics:
+  - slug: evolutionary-multitasking
+    title: Evolutionary Multitasking
+    figure: evolution.svg
+  - slug: multitask-optimization
+    title: Multitask Optimization
+    figure: optimization.svg
+  - slug: evolutionary-rl
+    title: Evolutionary Reinforcement Learning
+    figure: learning.svg
+
+# BibTeX keys are shared across paper cards, search and repositories.
+papers:
+  li2026breaking:
+    alias: MES-RET
+    topics: [evolutionary-multitasking, multitask-optimization, evolutionary-rl]
+    illustration: mes-ret.svg
+    caption: Tasks with higher rewards receive more evaluations and contribute more to the search distributions shared across tasks.
+  li2026mtop:
+    alias: MToP MTO-Platform
+    topics: [evolutionary-multitasking, multitask-optimization]
+    illustration: mtop.svg
+    caption: MToP brings algorithms, benchmark problems and performance metrics into one MATLAB interface for comparing optimization methods.
+  li2025cmo:
+    alias: CMO-MTO RVC-MTEA
+    topics: [evolutionary-multitasking, multitask-optimization]
+    illustration: cmo-mto.svg
+    caption: Reference vectors guide knowledge transfer as solutions from competing tasks form different parts of a shared Pareto front.
+  gu2025pae:
+    alias: MTEA-PAE
+    topics: [evolutionary-multitasking]
+    illustration: mtea-pae.svg
+    caption: Progressive auto-encoding updates the mapping between tasks as their populations evolve, bringing the two search spaces into alignment.
+  li2025tng:
+    alias: TNG-NES
+    topics: [multitask-optimization]
+    illustration: tng-nes.svg
+    caption: Each task blends its own natural gradient with the average across tasks to update the mean and covariance of its search distribution.
+  li2025dck:
+    alias: MTEA-DCK
+    topics: [multitask-optimization]
+    illustration: mtea-dck.svg
+    caption: Winners explore different regions along the Pareto front while weaker solutions learn how to move toward it.
+  li2025mkta:
+    alias: MTDE-MKTA
+    topics: [multitask-optimization]
+    illustration: mtde-mkta.svg
+    caption: MTDE-MKTA adapts both the type and amount of knowledge transferred between tasks, drawing on solutions and evolutionary paths.
+  li2024mteskg:
+    alias: MTES-KG
+    topics: [evolutionary-multitasking, multitask-optimization]
+    illustration: mtes-kg.svg
+    caption: The location of a source population and the offsets of its elite solutions guide where another task samples new candidates.
+  li2024tsd:
+    alias: MTEA-D-TSD
+    topics: [evolutionary-multitasking, multitask-optimization]
+    illustration: mtea-d-tsd.svg
+    caption: A subtask borrows a successful search direction from a neighboring subtask and adjusts the step length to its own search.
+  li2024ccef:
+    alias: CCEF-ECHT
+    illustration: ccef-echt.svg
+    caption: Four constraint-handling techniques compete for resources and cooperate by combining parents and sharing offspring.
+  li2023sao:
+    alias: MTEA-SaO
+    topics: [evolutionary-multitasking, multitask-optimization]
+    illustration: mtea-sao.svg
+    caption: Each task adjusts the share of its population assigned to each solver based on past success. Solutions also migrate between tasks.
+  li2023mtsra:
+    alias: MTSRA
+    topics: [evolutionary-multitasking]
+    illustration: mtsra.svg
+    caption: Recent rewards change the probability of selecting each task for the next round of evolution.
+  li2022cmto:
+    alias: CMTO-Benchmark
+    topics: [multitask-optimization]
+    illustration: cmto-benchmark.svg
+    caption: The benchmark pairs tasks with large, small or no overlap between feasible regions and varies the similarity of their objective functions.

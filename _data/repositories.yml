@@ -1,18 +1,52 @@
-github_users:
-  - intLyc
+# Use the exact GitHub repository name for the language and stars lookup.
+# Each paper key links the implementation to its publication in research.yml.
+groups:
+  - title: Featured projects
+    featured: true
+    projects:
+      - name: MTO-Platform
+        label: MToP
+        paper: li2026mtop
+        description: A MATLAB platform for benchmarking evolutionary multitasking algorithms on a common set of problems.
+      - name: MES-RET
+        paper: li2026breaking
+        description: An evolution strategy that uses rewards to guide the search across many black-box optimization tasks.
 
-repo_description_lines_max: 2
+  - title: Multitask search
+    projects:
+      - name: TNG-NES
+        paper: li2025tng
+        description: Transfers natural gradient information across tasks to guide many-task optimization.
+      - name: MTES-KG
+        paper: li2024mteskg
+        description: Uses information from other tasks to guide sampling in a multitask evolution strategy.
+      - name: MTEA-SaO
+        paper: li2023sao
+        description: Adapts the choice of solver during evolutionary multitask optimization.
+      - name: MTSRA
+        paper: li2023mtsra
+        description: Uses adaptive differential evolution for competitive multitasking.
 
-github_repos:
-  - intLyc/MTO-Platform
-  - intLyc/MES-RET
-  - intLyc/CMO-MTO
-  - intLyc/TNG-NES
-  - intLyc/MTEA-DCK
-  - intLyc/MTDE-MKTA
-  - intLyc/MTES-KG
-  - intLyc/MTEA-D-TSD
-  - intLyc/CCEF-ECHT
-  - intLyc/MTEA-SaO
-  - intLyc/MTSRA
-  - intLyc/CMTO-Benchmark
+  - title: Multiobjective optimization
+    projects:
+      - name: CMO-MTO
+        paper: li2025cmo
+        description: Searches for Pareto solutions across heterogeneous tasks in a single optimization run.
+      - name: MTEA-DCK
+        paper: li2025dck
+        description: Transfers information between tasks to promote both diversity and convergence.
+      - name: MTDE-MKTA
+        paper: li2025mkta
+        description: Adapts how different types of knowledge are transferred between multiobjective tasks.
+      - name: MTEA-D-TSD
+        paper: li2024tsd
+        description: Shares search directions between subtasks obtained by decomposing multiobjective problems.
+
+  - title: Constrained optimization
+    projects:
+      - name: CCEF-ECHT
+        paper: li2024ccef
+        description: Combines constraint-handling techniques through competition and cooperation.
+      - name: CMTO-Benchmark
+        paper: li2022cmto
+        description: A test suite for comparing evolutionary algorithms on constrained multitask problems.

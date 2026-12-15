@@ -10,7 +10,7 @@ contact_note: >
   For collaboration or questions, email is the best way to reach me.
 contact_email_user: int_lyc
 contact_email_domain: cug.edu.cn
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
+description: >-
   Personal homepage of Yanchi Li (李延炽) — Ph.D. candidate at China University of Geosciences (Wuhan) and visiting Ph.D. student at Nanyang Technological University.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
@@ -111,7 +111,7 @@ max_width: 930px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: /assets/img/prof_pic.jpg # The site-wide (default for all links) Open Graph preview image
+og_image: /assets/share/about.png
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -232,10 +232,12 @@ exclude:
   - package-lock.json
   - _pages/about_einstein.md
   - purgecss.config.js
+  - requirements.txt
   - README.md
   - readme_preview/
   - gems/
   - migrations/
+  - test/
   - vendor
 keep_files:
   - CNAME
@@ -386,6 +388,7 @@ filtered_bibtex_keywords:
     code,
     dimensions,
     eprint,
+    fulltext,
     google_scholar_id,
     hal,
     html,
@@ -402,7 +405,7 @@ filtered_bibtex_keywords:
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
-max_author_limit: 3 # leave blank to always show all authors
+max_author_limit: # leave blank to always show all authors
 more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.
@@ -457,13 +460,13 @@ lazy_loading_images: true # enables lazy loading of images (recommended)
 enable_google_verification: true # enables google site verification
 enable_bing_verification: true # enables bing site verification
 enable_cookie_consent: false # enables GDPR-compliant cookie consent dialog (https://github.com/orestbida/cookieconsent)
-enable_masonry: true # enables automatic project cards arrangement
-enable_math: true # enables math typesetting (uses MathJax)
+enable_masonry: false # enables automatic project cards arrangement
+enable_math: false # enables math typesetting (uses MathJax)
 enable_tooltips: false # enables automatic tooltip links generated for each section titles on pages and posts
 enable_darkmode: true # enables switching between light/dark modes
 enable_navbar_social: false # enables displaying social links in the navbar on the about page
 enable_project_categories: true # enables categorization of projects into multiple categories
-enable_medium_zoom: true # enables image zoom feature (as on medium.com)
+enable_medium_zoom: false # enables image zoom feature (as on medium.com)
 enable_progressbar: true # enables a horizontal progress bar linked to the vertical scroll position
 enable_video_embedding: false # enables video embedding for bibtex entries. If false, the button opens the video link in a new window.
 
@@ -528,7 +531,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Material+Icons&display=swap"
+      fonts: "/assets/fonts/fonts.css" # al-folio loads this stylesheet in the document head.
   highlightjs:
     integrity:
       css:
@@ -634,11 +637,8 @@ third_party_libraries:
       css: "https://cdn.jsdelivr.net/npm/scholar-icons@{{version}}/css/scholar-icons.css"
     version: "1.0.3"
   vanilla-back-to-top:
-    integrity:
-      js: "sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg="
     url:
-      js: "https://cdn.jsdelivr.net/npm/vanilla-back-to-top@{{version}}/dist/vanilla-back-to-top.min.js"
-    version: "7.2.1"
+      js: "/assets/js/back-to-top.js"
   vanilla-cookieconsent:
     integrity:
       css: "sha256-ygRrixsQlBByBZiOcJamh7JByO9fP+/l5UPtKNJmRsE="

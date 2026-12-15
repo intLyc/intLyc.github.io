@@ -2,7 +2,8 @@
   "scripts": {
     "lint:prettier": "prettier . --check",
     "test:data": "python3 -m unittest discover -s test -v",
-    "test": "npm run test:data && npm run lint:prettier"
+    "test:filters": "node --test test/test_publication_filters.cjs",
+    "test": "npm run test:data && npm run test:filters && npm run lint:prettier"
   },
   "devDependencies": {
     "@shopify/prettier-plugin-liquid": "^1.10.0",

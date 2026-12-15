@@ -1,0 +1,63 @@
+{% assign author_name = site.first_name | append: " " | append: site.last_name %}
+{% assign page_url = page.url | remove_first: 'index.html' | absolute_url %}
+{% assign description = page.description | default: site.description | strip_html | strip %}
+{% assign heading = page.title | default: site.title %}
+{% if page.url == '/' %}
+  {% assign heading = site.title %}
+{% else %}
+  {% assign heading = heading | append: ' | ' | append: site.title %}
+{% endif %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>{{ heading | escape }}</title>
+<meta name="author" content="{{ author_name | escape }}">
+<meta name="description" content="{{ description | escape }}">
+<meta name="keywords" content="{{ page.keywords | default: site.keywords | escape }}">
+{% if site.enable_google_verification and site.google_site_verification %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">
+{% endif %}
+{% if site.enable_bing_verification and site.bing_site_verification %}
+  <meta name="msvalidate.01" content="{{ site.bing_site_verification | escape }}">
+{% endif %}
+
+{% if site.serve_og_meta %}
+  {% assign cover = page.og_image | default: site.og_image | absolute_url %}
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ heading | escape }}">
+  <meta property="og:url" content="{{ page_url | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:image" content="{{ cover | escape }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ heading | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ heading | escape }}">
+  <meta name="twitter:description" content="{{ description | escape }}">
+  <meta name="twitter:image" content="{{ cover | escape }}">
+  <meta name="twitter:image:alt" content="{{ heading | escape }}">
+{% endif %}
+
+{% if site.serve_schema_org %}
+  {% assign social = site.data.socials %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "{% if page.url == '/' %}ProfilePage{% elsif page.layout == 'post' %}Article{% else %}WebPage{% endif %}",
+      "name": {{ heading | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "description": {{ description | jsonify }},
+      {% if page.url == '/' %}"mainEntity":{% else %}"author":{% endif %} {
+        "@type": "Person",
+        "@id": {{ '/#person' | absolute_url | jsonify }},
+        "name": {{ author_name | jsonify }},
+        "url": {{ '/' | absolute_url | jsonify }},
+        "sameAs": [
+          {{ social.github_username | prepend: 'https://github.com/' | jsonify }},
+          {{ social.research_gate_profile | prepend: 'https://www.researchgate.net/profile/' | jsonify }},
+          {{ social.scholar_userid | prepend: 'https://scholar.google.com/citations?user=' | jsonify }}
+        ]
+      }
+    }
+  </script>
+{% endif %}

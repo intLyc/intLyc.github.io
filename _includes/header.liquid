@@ -1,0 +1,53 @@
+<header>
+  <nav id="navbar" class="navbar navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" aria-label="Main">
+    <div class="home-width">
+      <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+        <svg width="54" height="38" viewBox="0 0 54 38" fill="currentColor" aria-hidden="true">
+          <path d="M1 5h15v1.6l-4.2.7L19 19l6.6-11.4-4.3-1V5h11v1.6l-3.7 1-8.1 13.6v8.4l4.3.8V32H9.7v-1.6l4.6-.8v-8L5 7.4l-4-.8Z"/>
+          <path d="M29 5h12v1.6l-4.6.8v22.5h6.9l3.3-7H49L48.2 32H26v-1.6l4.2-.8V7.4L29 7Z" transform="translate(-2)"/>
+          <circle cx="51" cy="29.5" r="2.65" fill="var(--global-theme-color)"/>
+        </svg>
+      </a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          {% assign about = site.pages | where: 'permalink', '/' | first %}
+          <li>
+            <a href="{{ '/' | relative_url }}" {% if page.permalink == '/' %}aria-current="page"{% endif %}>{{ about.title }}</a>
+          </li>
+          {% assign pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
+          {% for item in pages %}
+            {% unless item.autogen %}
+              <li>
+                <a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a>
+              </li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="nav-actions">
+        {% if site.search_enabled %}
+          <button id="search-toggle" type="button" title="Search (Ctrl or ⌘ + K)" aria-label="Open search">
+            {% include icon.liquid name='search' %}
+          </button>
+        {% endif %}
+        {% if site.enable_darkmode %}
+          <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+            <span id="light-toggle-system">{% include icon.liquid name='system' %}</span>
+            <span id="light-toggle-dark">{% include icon.liquid name='sun' %}</span>
+            <span id="light-toggle-light">{% include icon.liquid name='moon' %}</span>
+          </button>
+        {% endif %}
+        <button type="button" class="navbar-toggler collapsed" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="icon-bar top-bar"></span>
+          <span class="icon-bar middle-bar"></span>
+          <span class="icon-bar bottom-bar"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  {% if site.enable_progressbar %}
+    <progress id="progress" value="0" aria-label="Reading progress">
+      <span class="progress-bar"></span>
+    </progress>
+  {% endif %}
+</header>

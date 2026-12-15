@@ -1,0 +1,50 @@
+<svg class="site-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% case include.name %}
+    {% when 'cap' %}
+      <path d="M1 9 12 4l11 5-11 5L1 9Zm4 2v5c4 3.6 10 3.6 14 0v-5m3-1v6"/>
+    {% when 'university' %}
+      <path d="m2 8 10-5 10 5H2Zm3 3v6m4.6-6v6m4.8-6v6m4.6-6v6M3 19h18M1 22h22"/>
+    {% when 'mail' %}
+      <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+      <path d="m3 6 9 7 9-7"/>
+    {% when 'scholar' %}
+      <path fill="currentColor" stroke="none" d="m0 10 12-9 12 9-4 3a8.6 8.6 0 0 0-16 0Z"/>
+      <circle cx="12" cy="16.2" r="6.8" stroke="none" fill="currentColor"/>
+    {% when 'star' %}
+      <path d="m12 2 3.1 6.45 7.1 1.04-5.12 5 1.2 7.05L12 18.2l-6.28 3.34 1.2-7.05-5.12-5 7.1-1.04Z"/>
+    {% when 'quote' %}
+      <path stroke="none" fill="currentColor" d="M10 4C4 5.8 2 9.5 2 14v5h8v-8H5.7C6.3 9 8 7.7 11 6.5Zm11 0c-6 1.8-8 5.5-8 10v5h8v-8h-4.3c.6-2 2.3-3.3 5.3-4.5Z"/>
+    {% when 'arrow' %}
+      <path d="M4 12h16m-6-6 6 6-6 6"/>
+    {% when 'arrow-up-right' %}
+      <path d="M5 19 19 5M6 5h13v13"/>
+    {% when 'code' %}
+      <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>
+    {% when 'copy' %}
+      <rect x="8" y="8" width="13" height="14" rx="2"/>
+      <path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    {% when 'book' %}
+      <path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/>
+    {% when 'paper' %}
+      <path d="M4 4a2 2 0 0 1 2-2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm10-2v6h6m-12 5h8m-8 4h5"/>
+    {% when 'reset' %}
+      <path d="M3 11a9 9 0 1 1 2.55 7.3M3 4v7h7"/>
+    {% when 'chevron' %}
+      <path d="m6 9 6 6 6-6"/>
+    {% when 'github' %}
+      <path d="M9 21.5v-3.2c0-1 .3-1.6.8-2-3.9-.5-6-2.4-6-6.1 0-1.4.5-2.6 1.4-3.6-.5-1.3-.3-2.9.1-3.7 1.5 0 3 .9 3.9 1.5 1.8-.5 3.8-.5 5.6 0 .9-.6 2.4-1.5 3.9-1.5.4.8.6 2.4.1 3.7.9 1 1.4 2.2 1.4 3.6 0 3.7-2.1 5.6-6 6.1.5.4.8 1 .8 2v3.2M9 19c-3.1 1.2-4.3-.1-5.1-1.4-.6-1-1.4-1.4-1.9-1.4"/>
+    {% when 'researchgate' %}
+      <g fill="currentColor" stroke="none" font-family="Georgia, serif"><text x="1" y="21" font-size="21">R</text><text x="14" y="9" font-size="11">G</text></g>
+    {% when 'search' %}
+      <circle cx="10.5" cy="10.5" r="7.5"/>
+      <path d="m16 16 5 5"/>
+    {% when 'moon' %}
+      <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+    {% when 'sun' %}
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 1v2M12 21v2M1 12h2m18 0h2M4.22 4.22 5.64 5.64m12.72 12.72 1.42 1.42M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+    {% when 'system' %}
+      <rect x="2" y="4" width="20" height="13.5" rx="2"/>
+      <path d="M8 21h8m-4-3.5V21"/>
+  {% endcase %}
+</svg>

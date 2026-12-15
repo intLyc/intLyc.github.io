@@ -4,33 +4,38 @@
   Data comes from _data/visitors.yml and is refreshed during deployment from
   GoatCounter's cumulative locations API.
 {% endcomment %}
-<div class="visitors-map-wrap">
+<section class="home-section visitors-map-wrap">
   <div class="visitors-map-img">
     <img
       class="only-light"
       src="{{ '/assets/img/world_map_light.png' | relative_url }}"
       alt="World map of visitors"
+      width="1024"
+      height="512"
       loading="lazy"
     >
     <img
       class="only-dark"
       src="{{ '/assets/img/world_map_dark.png' | relative_url }}"
       alt="World map of visitors"
+      width="1024"
+      height="512"
       loading="lazy"
     >
     <div class="visitors-map-dots" id="visitors-dots"></div>
   </div>
-  {% if site.data.visitors.countries.size > 0 %}
-    <div class="visitors-stats">
-      <span class="visitors-period">
-        Cumulative visitors by location since {{ site.data.visitors.metadata.period_start | date: '%b %-d, %Y' }}:
-      </span>
-      {% for c in site.data.visitors.countries limit: 10 %}
-        <span class="visitors-stat"><strong>{{ c.display_country }}</strong> {{ c.visitors }}</span>
-      {% endfor %}
-    </div>
-  {% endif %}
-</div>
+  <div class="visitors-stats">
+    <h2 id="visitors">Visitors</h2>
+    {% if site.data.visitors.countries.size > 0 %}
+      <p>{{ site.data.visitors.metadata.total_visitors }} visitors since {{ site.data.visitors.metadata.period_start | date: '%B %-d, %Y' }}</p>
+      <ul>
+        {% for c in site.data.visitors.countries limit: 10 %}
+          <li>{{ c.display_country }} <strong>{{ c.visitors }}</strong></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>
 <script>
   window.VISITORS_DATA = [
     {% for c in site.data.visitors.countries %}

@@ -1,0 +1,23 @@
+---
+---
+{% assign paper = site.data.research.papers[entry.key] %}
+<div class="featured-paper">
+  {% if paper.illustration %}
+    <img src="{{ paper.illustration | prepend: '/assets/img/' | relative_url }}" width="180" height="100" loading="lazy" alt="">
+  {% endif %}
+  <div>
+    <div class="featured-venue">
+      {% if paper.alias %}<strong>{{ paper.alias | split: ' ' | first }}</strong>{% endif %}
+      {{ entry.abbr }} · {{ entry.year }}
+    </div>
+    <h3><a href="{{ entry.html }}">{{ entry.title }}</a></h3>
+    <div class="featured-links">
+      <a href="{{ entry.html }}">{% include icon.liquid name='paper' %} Paper</a>
+      {% include full-text.liquid %}
+      {% if entry.code %}
+        <a href="{{ entry.code }}">{% include icon.liquid name='code' %} Code</a>
+      {% endif %}
+      <a href="{{ '/publications/' | relative_url }}#{{ entry.key }}">Details {% include icon.liquid name='arrow' %}</a>
+    </div>
+  </div>
+</div>

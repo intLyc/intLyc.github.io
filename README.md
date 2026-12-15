@@ -10,9 +10,10 @@ Personal academic homepage built with the [al-folio](https://github.com/alshediv
 | `_bibliography/papers.bib`     | Publications (BibTeX)                                      |
 | `_data/socials.yml`            | Social links (GitHub, ResearchGate, Google Scholar, email) |
 | `_data/repositories.yml`       | GitHub repositories shown on the Repositories page         |
-| `_data/venues.yml`             | Venue abbreviations → names/colors for publications        |
+| `_data/research.yml`           | Research topics, paper aliases and illustrations           |
+| `_data/venues.yml`             | Journal and conference links by abbreviation               |
 | `_data/citations.yml`          | Validated Google Scholar citation snapshot                 |
-| `_data/github.yml`             | Stars across original (non-fork) GitHub repositories       |
+| `_data/github.yml`             | Languages and stars for original GitHub repositories       |
 | `_data/visitors.yml`           | Cumulative GoatCounter visitors by country                 |
 | `_news/`                       | Latest news shown on the homepage                          |
 | `assets/img/prof_pic.jpg`      | Profile photo                                              |
@@ -52,17 +53,23 @@ Then open http://localhost:4000.
 - Visitor totals start at `2026-08-08T00:00:00Z`, when GoatCounter tracking was enabled. Override `GOATCOUNTER_START` only when intentionally changing this baseline.
 - Google Scholar is refreshed at every scheduled `bin/refresh_local.sh` run from a residential IP because Scholar blocks many datacenter addresses. The updater reads the public profile directly with bounded retries and a process-wide hard timeout; a failed attempt preserves the last validated snapshot for the next hourly retry. Incomplete or decreasing snapshots are rejected unless an intentional Scholar profile removal is explicitly confirmed. GitHub Actions handles builds, stars, and visitors, but intentionally does not fetch Scholar.
 
-Run the data regression tests and formatting checks with:
+Run the data and publication filter tests, then verify the production build locally.
 
 ```bash
 npm test
+JEKYLL_ENV=production bundle exec jekyll build
+npx --no-install purgecss -c purgecss.config.js
+python3 bin/check_site.py
 ```
 
 ## Customizing
 
 - **Profile photo**: replace `assets/img/prof_pic.jpg` (keep roughly square).
 - **Bio / affiliations**: edit `_pages/about.md`.
-- **Publications**: edit `_bibliography/papers.bib`. Supported extra fields include `abbr`, `html`, `code`, `pdf`, `selected`, `note`, `preview`, etc. (see the al-folio docs).
+- Edit **publications** in `_bibliography/papers.bib`. Set `selected = {true}` to feature a paper on the homepage. Under the same bibliography key in `_data/research.yml`, add search aliases and topic slugs. The first alias is the short label. The copy button uses the matching entry in `_data/publication_bibtex.yml`.
+- For **full text**, set `pdf` to a published PDF URL, `arxiv` to a preprint ID or `fulltext` to an open reading page. Keep the publisher link in `html`. The publication year and month drive date sorting. Filters and sorting keep the original numbers.
+- To add a **paper diagram**, put an SVG with a `0 0 180 100` viewBox in `assets/img/`. Set `illustration` to its filename in `_data/research.yml`. The `caption` provides the thumbnail's text alternative and accompanies the enlarged diagram.
 - **Social links**: edit `_data/socials.yml`.
 - **News**: add files under `_news/`.
-- **GitHub repositories**: edit `_data/repositories.yml`.
+- Group **GitHub repositories** in `_data/repositories.yml`. Use the exact repository name for star and language data, and set `paper` to the bibliography key for the publication link and diagram.
+- To update the **share images**, open `bin/share-cards.html` with the fragment `#about`, `#publications` or `#repositories`. Capture the corresponding section at 1200 × 630 pixels and save the PNG under the matching name in `assets/share/`.

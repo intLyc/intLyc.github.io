@@ -1,0 +1,26 @@
+{% al_search_assets %}
+{% if site.search_enabled %}
+  <script>
+    // Make the same papers discoverable from the navigation bar on every page.
+    (() => {
+      const search = document.querySelector('ninja-keys');
+      if (!search) return;
+      search.data = [
+        ...search.data,
+        {% for item in site.data.research.papers %}
+          {% assign paper = item[1] %}
+          {% if paper.number %}
+            {% capture label %}{{ paper.alias | split: ' ' | first | default: paper.title }} · {{ paper.venue }} {{ paper.year }}{% endcapture %}
+            {
+              id: {{ item[0] | prepend: 'paper-' | jsonify }},
+              title: {{ label | jsonify }},
+              description: {{ paper.title | jsonify }},
+              section: 'Publications',
+              handler: () => location.href = {{ '/publications/#' | append: item[0] | relative_url | jsonify }},
+            },
+          {% endif %}
+        {% endfor %}
+      ];
+    })();
+  </script>
+{% endif %}
