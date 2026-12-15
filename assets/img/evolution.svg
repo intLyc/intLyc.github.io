@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 100">
+  <defs>
+    <linearGradient id="strand">
+      <stop stop-color="#aba5fc"/>
+      <stop offset=".46" stop-color="#6252d6"/>
+      <stop offset="1" stop-color="#8266e6"/>
+    </linearGradient>
+    <g id="network">
+      <path d="M13 41 40 19 70 34 60 69 35 81 13 64Z M13 41 44 49 70 34 40 19 44 49 35 81M13 64 44 49 60 69 35 81" fill="#afa5f9" fill-opacity=".22" stroke="#8071da" stroke-width="1.5" stroke-linejoin="round"/>
+      <g fill="url(#strand)" stroke="#f2efff" stroke-width="1.6">
+        <circle cx="13" cy="41" r="6.5"/>
+        <circle cx="40" cy="19" r="7"/>
+        <circle cx="70" cy="34" r="5.5"/>
+        <circle cx="13" cy="64" r="4.5"/>
+        <circle cx="44" cy="49" r="8.5"/>
+        <circle cx="60" cy="69" r="5.5"/>
+        <circle cx="35" cy="81" r="6"/>
+      </g>
+    </g>
+  </defs>
+  <g fill="#e1ddff" fill-opacity=".65" stroke="#ad9df2" stroke-width="1.2" stroke-dasharray="3 4">
+    <ellipse cx="42" cy="50" rx="38" ry="43" transform="rotate(28 42 50)"/>
+    <ellipse cx="118" cy="50" rx="38" ry="43" transform="rotate(28 118 50)"/>
+  </g>
+  <g fill="none" stroke="#6556cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53 17Q80 -2 104 18l-9 -1m9 1-2-9M107 83Q80 102 56 82l9 1m-9-1 2 9"/>
+    <path d="m70 34 30-3m-40 38 30-3M44 49l72 2" stroke-dasharray="3 5" stroke-width="1.5"/>
+  </g>
+  <use xlink:href="#network"/>
+  <use xlink:href="#network" transform="rotate(180 80 50)"/>
+</svg>

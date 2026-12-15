@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="pool">
+      <rect x="-21" y="-16" width="42" height="32" rx="12" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.7"/>
+      <g fill="currentColor">
+        <circle cx="-10" cy="-5" r="4"/><circle cx="4" cy="-6" r="3.5"/>
+        <circle cx="-4" cy="6" r="3.5"/><circle cx="10" cy="5" r="4"/>
+      </g>
+    </g>
+    <g id="exchange" stroke="currentColor" stroke-width="2.4">
+      <path d="M47 17q15 0 28 14l-9-1m9 1-1-9"/>
+      <path d="M67 48Q50 48 41 39l1 8m-1-8 8 1" stroke-dasharray="3 4"/>
+      <path d="m42 47-1-8 8 1"/>
+    </g>
+  </defs>
+  <g color="#8270dc"><use href="#pool" x="29" y="22"/><use href="#exchange"/></g>
+  <g color="#28aa9b"><use href="#pool" x="151" y="22"/><use href="#exchange" transform="translate(180) scale(-1 1)"/></g>
+  <g color="#528ace"><use href="#pool" x="29" y="78"/><use href="#exchange" transform="translate(0 100) scale(1 -1)"/></g>
+  <g color="#ee9651"><use href="#pool" x="151" y="78"/><use href="#exchange" transform="translate(180 100) scale(-1 -1)"/></g>
+  <circle cx="90" cy="50" r="21" stroke="#9ba6c6" stroke-width="2" fill="#a4add8" fill-opacity=".13"/>
+  <g stroke="#f6f3ff" stroke-width="1.5">
+    <circle cx="83" cy="43" r="6" fill="#8270dc"/><circle cx="97" cy="43" r="6" fill="#ee9651"/>
+    <circle cx="83" cy="57" r="6" fill="#28aa9b"/><circle cx="97" cy="57" r="6" fill="#528ace"/>
+  </g>
+</svg>

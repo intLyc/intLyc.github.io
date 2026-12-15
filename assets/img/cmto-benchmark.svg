@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="region">
+      <ellipse rx="14.5" ry="25" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2"/>
+      <ellipse rx="8" ry="16" stroke="currentColor" stroke-width="1.5" stroke-opacity=".75" stroke-dasharray="2 4"/>
+    </g>
+    <path id="optimum" d="M0-6 6 0 0 6-6 0Z" fill="#f2a34f" stroke="#fff2db" stroke-width="1.6"/>
+  </defs>
+  <g color="#8272df">
+    <use href="#region" transform="translate(26 47) rotate(15)"/>
+    <use href="#region" transform="translate(77 43) rotate(15)"/>
+    <use href="#region" transform="translate(133 36) rotate(15) scale(.84 1)"/>
+  </g>
+  <g color="#1da899">
+    <use href="#region" transform="translate(33 53) rotate(-15)"/>
+    <use href="#region" transform="translate(96 57) rotate(-15)"/>
+    <use href="#region" transform="translate(161 64) rotate(-15) scale(.84 1)"/>
+  </g>
+  <use href="#optimum" x="30" y="50"/>
+  <use href="#optimum" x="77" y="43"/><use href="#optimum" x="96" y="57"/>
+  <use href="#optimum" x="133" y="36"/><use href="#optimum" x="161" y="64"/>
+  <path d="M57 19v62m59-62v62" stroke="#9ca8c8" stroke-width="1.5" stroke-dasharray="2 6"/>
+</svg>
