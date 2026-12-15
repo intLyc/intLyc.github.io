@@ -1,5 +1,5 @@
 metadata:
-  last_changed: '2026-12-13'
+  last_changed: '2026-12-15'
   last_checked: '2026-12-15'
   last_updated: '2026-12-15'
   paper_count: 25
@@ -45,7 +45,7 @@ papers:
     title: A competitive and cooperative evolutionary framework for ensemble of constraint handling techniques
     year: '2024'
   h7hvzUEAAAAJ:UeHWp8X0CEIC:
-    citations: 51
+    citations: 52
     title: 'MToP: A MATLAB benchmarking platform for evolutionary multitasking'
     year: '2026'
   h7hvzUEAAAAJ:UebtZRa9Y70C:
@@ -53,7 +53,7 @@ papers:
     title: Multiobjective multitask optimization with manifold structure-driven knowledge transfer
     year: '2026'
   h7hvzUEAAAAJ:W7OEmFMy1HYC:
-    citations: 27
+    citations: 28
     title: Constrained multitasking optimization via co-evolution and domain adaptation
     year: '2024'
   h7hvzUEAAAAJ:WF5omc3nYNoC:
@@ -69,7 +69,7 @@ papers:
     title: Multitask differential evolution with adaptive dual knowledge transfer
     year: '2024'
   h7hvzUEAAAAJ:_FxGoFyzp5QC:
-    citations: 34
+    citations: 35
     title: Multiobjective multitask optimization via diversity-and convergence-oriented knowledge transfer
     year: '2025'
   h7hvzUEAAAAJ:d1gkVwhDpl0C:
@@ -93,7 +93,7 @@ papers:
     title: Multitasking optimization via an adaptive solver multitasking evolutionary framework
     year: '2023'
   h7hvzUEAAAAJ:roLk4NBRz8UC:
-    citations: 6
+    citations: 7
     title: Progressive auto-encoding for domain adaptation in evolutionary multi-task optimization
     year: '2025'
   h7hvzUEAAAAJ:ufrVoPGSRksC:
@@ -101,6 +101,6 @@ papers:
     title: 'Evolutionary competitive multiobjective multitasking: One-pass optimization of heterogeneous pareto solutions'
     year: '2025'
   h7hvzUEAAAAJ:zYLM7Y9cAGgC:
-    citations: 74
+    citations: 76
     title: Multiobjective multitask optimization with multiple knowledge types and transfer adaptation
     year: '2024'
