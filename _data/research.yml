@@ -14,6 +14,8 @@ papers:
   li2027gemnes:
     alias: GemNES
     topics: [evolutionary-multitasking, multitask-optimization, evolutionary-rl]
+    illustration: gemnes.svg
+    caption: GemNES learns a shared meta-policy from progress across tasks. Each task combines its own natural gradient with aligned gradients from other tasks.
   li2026breaking:
     alias: MES-RET
     topics: [evolutionary-multitasking, multitask-optimization, evolutionary-rl]
