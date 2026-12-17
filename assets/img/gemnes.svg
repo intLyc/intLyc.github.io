@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Task progress feeds the shared meta-policy, which adjusts task controls. -->
+  <g stroke="#8676e1" stroke-width="2.5">
+    <path d="M23 48Q25 20 55 20m-8-7 8 7-8 7"/>
+    <path d="M125 20Q155 20 157 48m-8-7 8 7 6-9"/>
+  </g>
+  <path d="M66 16 90 7 114 16 90 39 66 16 90 23 114 16M66 30 90 7 114 30 90 39 66 30 90 23 114 30"
+    stroke="#a89deb" stroke-width="1.6"/>
+  <g fill="#8271df" stroke="#f2efff" stroke-width="1.4">
+    <circle cx="66" cy="16" r="4.8"/><circle cx="66" cy="30" r="4.8"/>
+    <circle cx="90" cy="7" r="5.2"/><circle cx="90" cy="23" r="5.2"/><circle cx="90" cy="39" r="5.2"/>
+    <circle cx="114" cy="16" r="4.8"/><circle cx="114" cy="30" r="4.8"/>
+  </g>
+  <!-- Aligned peer gradients contribute to the central task's update. -->
+  <g fill="#69d7bf" fill-opacity=".2" stroke="#53bcb4" stroke-width="1.6">
+    <ellipse cx="25" cy="74" rx="21" ry="17"/>
+    <ellipse cx="90" cy="74" rx="25" ry="21"/>
+    <ellipse cx="155" cy="74" rx="21" ry="17"/>
+  </g>
+  <path d="M47 74h14m58 0h14" stroke="#29aba0" stroke-width="2.4" stroke-dasharray="2 4"/>
+  <path d="m54 68 7 6-7 6m72-12-7 6 7 6" stroke="#29aba0" stroke-width="2.5"/>
+  <path d="M20 84 30 63m-8 4 8-4 2 9M144 79l22-10-9-2m9 2-4 8" stroke="#169f95" stroke-width="3.4"/>
+  <path d="M80 84 91 59m-7 4 7-4 2 8M80 84l27-11-8-3m8 3-4 7" stroke="#44b5ac" stroke-width="2.3"/>
+  <path d="M80 84 112 51m-13 1 13-1-1 13" stroke="#ef9445" stroke-width="4.2"/>
+  <g stroke="#e8fbf7" stroke-width="1.6" fill="#15988e">
+    <circle cx="20" cy="84" r="4.7"/><circle cx="144" cy="79" r="4.7"/>
+    <circle cx="80" cy="84" r="5.3" fill="#ee9142" stroke="#fff1df"/>
+  </g>
+</svg>
