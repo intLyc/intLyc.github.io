@@ -11,6 +11,9 @@ topics:
 
 # BibTeX keys are shared across paper cards, search and repositories.
 papers:
+  li2027gemnes:
+    alias: GemNES
+    topics: [evolutionary-multitasking, multitask-optimization, evolutionary-rl]
   li2026breaking:
     alias: MES-RET
     topics: [evolutionary-multitasking, multitask-optimization, evolutionary-rl]

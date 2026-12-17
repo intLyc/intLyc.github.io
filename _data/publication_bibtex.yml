@@ -1,3 +1,13 @@
+li2027gemnes: |-
+  @InProceedings{Li2027GemNES,
+    author    = {Li, Yanchi and Liu, Jiao and Gong, Wenyin and Gu, Qiong and Han, Honggui and Ong, Yew-Soon},
+    booktitle = {International Conference on Learning Representations},
+    title     = {Consensus Accelerates Evolution: Black-Box Many-Task Optimization via Information-Geometric Consensus},
+    year      = {2027},
+    note      = {Accepted},
+    url       = {https://openreview.net/forum?id=aMg25b6WKq},
+  }
+
 li2026breaking: |-
   @InProceedings{Li2026MES-RET,
     author    = {Li, Yanchi and Liu, Jiao and Gong, Wenyin and Gu, Qiong and Zhao, Yue and Ong, Yew-Soon},

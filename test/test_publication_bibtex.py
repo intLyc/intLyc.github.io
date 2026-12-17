@@ -30,7 +30,7 @@ class PublicationBibtexTests(unittest.TestCase):
 
     def test_every_website_publication_has_exactly_one_bibtex_entry(self) -> None:
         self.assertEqual(set(self.publication_bibtex), self.website_keys)
-        self.assertEqual(len(self.publication_bibtex), 13)
+        self.assertEqual(len(self.publication_bibtex), 14)
 
     def test_citations_have_required_fields_and_no_private_reference_fields(self) -> None:
         citation_keys = []
