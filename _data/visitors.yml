@@ -10,7 +10,7 @@ countries:
   visitors: 30
 - country: JP
   display_country: Japan
-  visitors: 25
+  visitors: 26
 - country: CN
   display_country: Mainland China
   visitors: 5
@@ -41,4 +41,4 @@ countries:
 metadata:
   last_updated: '2026-12-17'
   period_start: '2026-08-08T00:00:00Z'
-  total_visitors: 338
+  total_visitors: 339
