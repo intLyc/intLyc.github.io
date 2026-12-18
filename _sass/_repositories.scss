@@ -123,7 +123,13 @@
     background: #f2f1ff;
     border-color: transparent;
 
-    &:nth-child(2) {
+    &:first-child:nth-last-child(odd) {
+      grid-column: 1 / -1;
+      --repo-image-width: min(25%, 180px);
+      background: #fff4e8;
+    }
+
+    &:last-child {
       background: #eaf8f7;
     }
   }
@@ -144,7 +150,11 @@ html[data-theme="dark"] .repo-group:not(.repo-featured) .repo-summary img {
 html[data-theme="dark"] .repo-featured .repo-card {
   background: #24263f;
 
-  &:nth-child(2) {
+  &:first-child:nth-last-child(odd) {
+    background: #352a27;
+  }
+
+  &:last-child {
     background: #172f36;
   }
 }

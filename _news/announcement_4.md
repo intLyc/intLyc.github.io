@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper <a href="https://openreview.net/forum?id=aMg25b6WKq">“Consensus Accelerates Evolution: Black-Box Many-Task Optimization via Information-Geometric Consensus”</a> has been accepted to <b>ICLR 2027</b>!
+Our paper <a href="https://openreview.net/forum?id=aMg25b6WKq">“Consensus Accelerates Evolution: Black-Box Many-Task Optimization via Information-Geometric Consensus”</a> has been accepted to <b>ICLR 2027</b>! [<a href="https://github.com/intLyc/GemNES">code</a>]

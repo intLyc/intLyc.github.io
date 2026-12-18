@@ -4,6 +4,10 @@ groups:
   - title: Featured projects
     featured: true
     projects:
+      - name: GemNES
+        paper: li2027gemnes
+        language: MATLAB
+        description: A shared policy learns from progress across many tasks. Each task uses aligned natural gradients from other tasks to refine its search.
       - name: MTO-Platform
         label: MToP
         paper: li2026mtop

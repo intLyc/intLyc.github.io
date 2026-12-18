@@ -29,6 +29,7 @@ nav_order: 4
       <div class="repo-grid">
         {% for project in group.projects %}
           {% assign stats = github.repositories[project.name] %}
+          {% assign language = project.language | default: stats.language %}
           {% assign paper = site.data.research.papers[project.paper] %}
           {% assign label = project.label | default: project.name %}
           {% assign code_url = profile | append: '/' | append: project.name %}
@@ -43,8 +44,8 @@ nav_order: 4
               {% endif %}
             </div>
             <div class="repo-details">
-              {% if stats.language %}
-                <span class="repo-language" data-language="{{ stats.language | escape }}">{{ stats.language | escape }}</span>
+              {% if language %}
+                <span class="repo-language" data-language="{{ language | escape }}">{{ language | escape }}</span>
               {% endif %}
               {% if stats.stars != nil %}
                 <span class="repo-stars" title="GitHub stars">{% include icon.liquid name='star' %} {{ stats.stars }}<span class="sr-only"> GitHub stars</span></span>

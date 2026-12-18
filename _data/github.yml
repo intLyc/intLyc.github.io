@@ -1,8 +1,8 @@
 metadata:
   excluded_forks: 3
-  last_updated: '2026-12-15'
+  last_updated: '2026-12-18'
   owner: intLyc
-  repository_count: 16
+  repository_count: 17
 repositories:
   CCEF-ECHT:
     language: MATLAB
@@ -13,6 +13,9 @@ repositories:
   CMTO-Benchmark:
     language: MATLAB
     stars: 3
+  GemNES:
+    language: HTML
+    stars: 0
   MES-RET:
     language: Python
     stars: 1
