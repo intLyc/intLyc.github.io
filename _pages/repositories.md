@@ -29,7 +29,8 @@ nav_order: 4
       <div class="repo-grid">
         {% for project in group.projects %}
           {% assign stats = github.repositories[project.name] %}
-          {% assign language = project.language | default: stats.language %}
+          {% assign default_languages = stats.language | split: ',' %}
+          {% assign languages = project.languages | default: default_languages %}
           {% assign paper = site.data.research.papers[project.paper] %}
           {% assign label = project.label | default: project.name %}
           {% assign code_url = profile | append: '/' | append: project.name %}
@@ -44,20 +45,22 @@ nav_order: 4
               {% endif %}
             </div>
             <div class="repo-details">
-              {% if language %}
+              {% for language in languages %}
                 <span class="repo-language" data-language="{{ language | escape }}">{{ language | escape }}</span>
-              {% endif %}
+              {% endfor %}
               {% if stats.stars != nil %}
                 <span class="repo-stars" title="GitHub stars">{% include icon.liquid name='star' %} {{ stats.stars }}<span class="sr-only"> GitHub stars</span></span>
               {% endif %}
-              <a href="{{ code_url }}" title="{{ owner }}/{{ project.name }}" aria-label="{{ label }} source code on GitHub">
-                {% include icon.liquid name='code' %} Code
-              </a>
-              {% if paper.url %}
-                <a href="{{ paper.url }}" title="{{ paper.venue }} {{ paper.year }}" aria-label="{{ label }} paper, {{ paper.venue }} {{ paper.year }}">
-                  {% include icon.liquid name='paper' %} Paper
+              <div class="repo-links">
+                <a href="{{ code_url }}" title="{{ owner }}/{{ project.name }}" aria-label="{{ label }} source code on GitHub">
+                  {% include icon.liquid name='code' %} Code
                 </a>
-              {% endif %}
+                {% if paper.url %}
+                  <a href="{{ paper.url }}" title="{{ paper.venue }} {{ paper.year }}" aria-label="{{ label }} paper, {{ paper.venue }} {{ paper.year }}">
+                    {% include icon.liquid name='paper' %} Paper
+                  </a>
+                {% endif %}
+              </div>
             </div>
           </article>
         {% endfor %}

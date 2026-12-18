@@ -6,7 +6,7 @@ groups:
     projects:
       - name: GemNES
         paper: li2027gemnes
-        language: MATLAB
+        languages: [MATLAB, Python]
         description: A shared policy learns from progress across many tasks. Each task uses aligned natural gradients from other tasks to refine its search.
       - name: MTO-Platform
         label: MToP
@@ -14,6 +14,7 @@ groups:
         description: A MATLAB platform for benchmarking evolutionary multitasking algorithms on a common set of problems.
       - name: MES-RET
         paper: li2026breaking
+        languages: [MATLAB, Python]
         description: An evolution strategy that uses rewards to guide the search across many black-box optimization tasks.
 
   - title: Multitask search

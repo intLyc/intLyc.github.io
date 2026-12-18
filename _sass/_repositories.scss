@@ -165,7 +165,9 @@ html[data-theme="dark"] .repo-featured .repo-card {
   border-top: 1px solid var(--global-divider-color);
   font-variant-numeric: tabular-nums;
 
-  a:first-of-type {
+  .repo-links {
+    display: flex;
+    column-gap: inherit;
     margin-left: auto;
   }
 }
