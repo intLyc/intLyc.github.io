@@ -558,6 +558,18 @@ html[data-theme="dark"] .interests li {
   gap: 6%;
 }
 
+.visitors-updated {
+  margin-top: 0.5rem;
+  text-align: center;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+
+  time {
+    white-space: nowrap;
+  }
+}
+
 .visitors-map-img {
   position: relative;
   aspect-ratio: 2;
@@ -830,7 +842,7 @@ html[data-theme="dark"] .interests li {
     grid-row: 1;
   }
 
-  .visitors-map-img {
+  .visitors-map {
     width: min(100%, 355px);
     justify-self: center;
   }

@@ -53,6 +53,7 @@ class DataUpdateTests(unittest.TestCase):
         result = yaml.safe_load(output.read_text(encoding="utf-8"))
         self.assertEqual(result["metadata"]["period_start"], update_visitors.DEFAULT_START)
         self.assertEqual(result["metadata"]["total_visitors"], 17)
+        self.assertRegex(result["metadata"]["last_updated"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\+08:00$")
         self.assertEqual([item["country"] for item in result["countries"]], ["SG", "US"])
         self.assertIn("start=2026-08-08T00%3A00%3A00Z", get_json.call_args_list[0].args[0])
         self.assertIn("offset=1", get_json.call_args_list[1].args[0])

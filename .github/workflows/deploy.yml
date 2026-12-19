@@ -26,9 +26,8 @@ on:
       - "test/**"
       - "!README.md"
   schedule:
-    # Best-effort daily rebuild (04:00 UTC = 12:00 Singapore/Beijing). Citation
-    # changes pushed by the local launchd job also trigger this workflow.
-    - cron: "0 4 * * *"
+    # Every three hours, away from the top of the hour (02:17, 05:17, ... UTC+8).
+    - cron: "17 */3 * * *"
   pull_request:
     branches:
       - master

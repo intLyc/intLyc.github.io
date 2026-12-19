@@ -5,25 +5,34 @@
   GoatCounter's cumulative locations API.
 {% endcomment %}
 <section class="home-section visitors-map-wrap">
-  <div class="visitors-map-img">
-    <img
-      class="only-light"
-      src="{{ '/assets/img/world_map_light.png' | relative_url }}"
-      alt="World map of visitors"
-      width="1024"
-      height="512"
-      loading="lazy"
-    >
-    <img
-      class="only-dark"
-      src="{{ '/assets/img/world_map_dark.png' | relative_url }}"
-      alt="World map of visitors"
-      width="1024"
-      height="512"
-      loading="lazy"
-    >
-    <div class="visitors-map-dots" id="visitors-dots"></div>
-  </div>
+  <figure class="visitors-map">
+    <div class="visitors-map-img">
+      <img
+        class="only-light"
+        src="{{ '/assets/img/world_map_light.png' | relative_url }}"
+        alt="World map of visitors"
+        width="1024"
+        height="512"
+        loading="lazy"
+      >
+      <img
+        class="only-dark"
+        src="{{ '/assets/img/world_map_dark.png' | relative_url }}"
+        alt="World map of visitors"
+        width="1024"
+        height="512"
+        loading="lazy"
+      >
+      <div class="visitors-map-dots" id="visitors-dots"></div>
+    </div>
+    {% assign updated = site.data.visitors.metadata.last_updated %}
+    {% if updated %}
+      <figcaption class="visitors-updated">
+        Last updated <time datetime="{{ updated | escape }}">{{ updated | slice: 0, 16 | replace: 'T', ' ' }}</time>
+        {% if updated contains 'T' %}(UTC+8){% endif %}
+      </figcaption>
+    {% endif %}
+  </figure>
   <div class="visitors-stats">
     <h2 id="visitors">Visitors</h2>
     {% if site.data.visitors.countries.size > 0 %}

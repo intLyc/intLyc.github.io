@@ -13,11 +13,13 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from data_utils import DataValidationError, atomic_dump_yaml, load_yaml_mapping, today_iso
+from data_utils import DataValidationError, atomic_dump_yaml, load_yaml_mapping
 
 SITE = "intlyc.goatcounter.com"
+DISPLAY_TZ = timezone(timedelta(hours=8))
 PER_PAGE = 100
 MAX_PAGES = 10
 MAX_ATTEMPTS = 4
@@ -205,7 +207,7 @@ def main(validate_only: bool = False) -> None:
 
     out = {
         "metadata": {
-            "last_updated": today_iso(),
+            "last_updated": datetime.now(DISPLAY_TZ).isoformat(timespec="minutes"),
             "period_start": start,
             "total_visitors": sum(int(country["visitors"]) for country in countries),
         },
