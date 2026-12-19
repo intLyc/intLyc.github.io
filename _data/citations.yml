@@ -1,5 +1,5 @@
 metadata:
-  last_changed: '2026-12-17'
+  last_changed: '2026-12-19'
   last_checked: '2026-12-19'
   last_updated: '2026-12-19'
   paper_count: 25
@@ -97,7 +97,7 @@ papers:
     title: Progressive auto-encoding for domain adaptation in evolutionary multi-task optimization
     year: '2025'
   h7hvzUEAAAAJ:ufrVoPGSRksC:
-    citations: 16
+    citations: 17
     title: 'Evolutionary competitive multiobjective multitasking: One-pass optimization of heterogeneous pareto solutions'
     year: '2025'
   h7hvzUEAAAAJ:zYLM7Y9cAGgC:
