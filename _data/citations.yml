@@ -1,5 +1,5 @@
 metadata:
-  last_changed: '2026-12-20'
+  last_changed: '2026-12-22'
   last_checked: '2026-12-22'
   last_updated: '2026-12-22'
   paper_count: 25
@@ -45,7 +45,7 @@ papers:
     title: A competitive and cooperative evolutionary framework for ensemble of constraint handling techniques
     year: '2024'
   h7hvzUEAAAAJ:UeHWp8X0CEIC:
-    citations: 53
+    citations: 54
     title: 'MToP: A MATLAB benchmarking platform for evolutionary multitasking'
     year: '2026'
   h7hvzUEAAAAJ:UebtZRa9Y70C:
