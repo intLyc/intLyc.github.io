@@ -7,7 +7,7 @@ countries:
   visitors: 119
 - country: JP
   display_country: Japan
-  visitors: 41
+  visitors: 42
 - country: KR
   display_country: South Korea
   visitors: 39
@@ -39,6 +39,6 @@ countries:
   display_country: Saudi Arabia
   visitors: 1
 metadata:
-  last_updated: 2026-12-25T06:16+08:00
+  last_updated: 2026-12-25T09:19+08:00
   period_start: '2026-08-08T00:00:00Z'
-  total_visitors: 371
+  total_visitors: 372
