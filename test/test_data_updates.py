@@ -45,6 +45,7 @@ class DataUpdateTests(unittest.TestCase):
         ]
         with (
             mock.patch.object(update_visitors, "OUTPUT_FILE", output),
+            mock.patch.object(update_visitors, "HISTORICAL_EXCLUSIONS", {}),
             mock.patch.object(update_visitors, "_get_json", side_effect=responses) as get_json,
             mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "token"}, clear=False),
         ):
@@ -57,6 +58,36 @@ class DataUpdateTests(unittest.TestCase):
         self.assertEqual([item["country"] for item in result["countries"]], ["SG", "US"])
         self.assertIn("start=2026-08-08T00%3A00%3A00Z", get_json.call_args_list[0].args[0])
         self.assertIn("offset=1", get_json.call_args_list[1].args[0])
+
+    def test_visitors_exclude_history_once_and_keep_new_visits(self) -> None:
+        output = self.root / "visitors.yml"
+        raw = {"SG": 152, "US": 119, "JP": 45, "KR": 41, "CN": 7, "FR": 15}
+        expected = {"SG": 127, "US": 115, "JP": 30, "KR": 13, "CN": 5, "FR": 15}
+        with (
+            mock.patch.object(update_visitors, "OUTPUT_FILE", output),
+            mock.patch.object(update_visitors, "_get_json") as get_json,
+            mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "token"}, clear=True),
+        ):
+            for increment in (0, 0, 3):
+                raw["KR"] = 41 + increment
+                get_json.return_value = {
+                    "stats": [{"id": code, "count": count} for code, count in raw.items()]
+                }
+                update_visitors.main()
+                data = data_utils.load_yaml_mapping(output)
+                self.assertEqual(update_visitors.validate_snapshot(data), sum(raw.values()) - 74)
+                counts = {row["country"]: row["visitors"] for row in data["countries"]}
+                self.assertEqual(counts, {**expected, "KR": 13 + increment})
+                self.assertEqual(list(counts.values()), sorted(counts.values(), reverse=True))
+
+    def test_visitors_reject_incomplete_history_and_skip_other_periods(self) -> None:
+        rows = [{"country": "SG", "visitors": 26}, {"country": "US", "visitors": 12}]
+        adjust = update_visitors.exclude_historical_visits
+        self.assertEqual(adjust(rows, "2027-01-01T00:00:00Z"), rows)
+        with self.assertRaises(data_utils.DataValidationError):
+            adjust(rows, update_visitors.DEFAULT_START)
+        with self.assertRaises(data_utils.DataValidationError):
+            adjust([{"country": "SG", "visitors": 24}], update_visitors.DEFAULT_START)
 
     def test_visitors_labels_cn_as_mainland_china(self) -> None:
         response = {
@@ -83,6 +114,7 @@ class DataUpdateTests(unittest.TestCase):
         before = output.read_bytes()
         with (
             mock.patch.object(update_visitors, "OUTPUT_FILE", output),
+            mock.patch.object(update_visitors, "HISTORICAL_EXCLUSIONS", {}),
             mock.patch.object(update_visitors, "_get_json", return_value=response),
             mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "token"}, clear=False),
             self.assertRaises(data_utils.DataValidationError),

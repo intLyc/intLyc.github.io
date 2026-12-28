@@ -27,6 +27,9 @@ RETRYABLE_HTTP_CODES = {404, 408, 425, 429}
 # GoatCounter began collecting data for this site on 2026-08-08. Supplying an
 # explicit start is essential: the API otherwise defaults to only the last week.
 DEFAULT_START = "2026-08-08T00:00:00Z"
+# Fixed estimates from the 2026-12-28 review of likely self-visits. Only
+# subtract from fresh, full-period GoatCounter totals, never from a snapshot.
+HISTORICAL_EXCLUSIONS = {"SG": 25, "US": 4, "JP": 15, "KR": 28, "CN": 2}
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_FILE = REPO_ROOT / "_data" / "visitors.yml"
 DISPLAY_COUNTRY_OVERRIDES = {"CN": "Mainland China"}
@@ -120,6 +123,25 @@ def fetch_countries(token: str, start: str) -> list[dict[str, object]]:
     return countries
 
 
+def exclude_historical_visits(
+    countries: list[dict[str, object]], start: str
+) -> list[dict[str, object]]:
+    """Apply the reviewed corrections only to the original cumulative period."""
+
+    if start != DEFAULT_START:
+        return countries
+    counts = {str(item["country"]): int(item["visitors"]) for item in countries}
+    for code, excluded in HISTORICAL_EXCLUSIONS.items():
+        if counts.get(code, 0) < excluded:
+            raise DataValidationError(f"missing or insufficient cumulative count for {code}")
+        counts[code] -= excluded
+    adjusted = [
+        {**item, "visitors": counts[str(item["country"])]}
+        for item in countries
+    ]
+    return sorted(adjusted, key=lambda item: -item["visitors"])
+
+
 def validate_cumulative(
     countries: list[dict[str, object]], existing_data: dict[str, object] | None
 ) -> None:
@@ -202,7 +224,7 @@ def main(validate_only: bool = False) -> None:
         raise DataValidationError("GOATCOUNTER_START must not be empty")
 
     existing_data = load_yaml_mapping(OUTPUT_FILE)
-    countries = fetch_countries(token, start)
+    countries = exclude_historical_visits(fetch_countries(token, start), start)
     validate_cumulative(countries, existing_data)
 
     out = {
