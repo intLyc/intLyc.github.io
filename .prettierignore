@@ -3,6 +3,9 @@ _data/citations.yml
 _data/github.yml
 _data/visitors.yml
 
+# Preserve the upstream GoatCounter script.
+assets/js/count.js
+
 # Generated build and dependency directories.
 _site/
 .jekyll-cache/

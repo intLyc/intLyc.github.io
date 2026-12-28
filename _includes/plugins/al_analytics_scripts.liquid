@@ -2,8 +2,11 @@
   Override of the theme's analytics include.
   Loads the analytics configured in _config.yml (al_analytics tag),
   then adds the GoatCounter privacy-friendly visitor counter.
-  See https://www.goatcounter.com/
+  See https://www.goatcounter.com/help/countjs-host
 {% endcomment %}
 {% al_analytics_scripts %}
-<script data-goatcounter="https://intlyc.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+<script
+  data-goatcounter="https://intlyc.goatcounter.com/count"
+  async
+  src="{{ '/assets/js/count.js' | relative_url | bust_file_cache }}"
+></script>

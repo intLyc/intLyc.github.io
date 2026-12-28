@@ -13,6 +13,7 @@ class Page(HTMLParser):
         super().__init__()
         self.meta = {}
         self.json_ld = []
+        self.counters = []
         self.papers = []
         self.repos = []
         self.card = self.link = None
@@ -23,6 +24,8 @@ class Page(HTMLParser):
         classes = set(attrs.get("class", "").split())
         if tag == "script":
             self.in_json = attrs.get("type") == "application/ld+json"
+            if "data-goatcounter" in attrs:
+                self.counters.append((attrs["data-goatcounter"], attrs.get("src", "").split("?")[0]))
             if self.in_json:
                 self.json_ld.append("")
         elif tag == "meta":
@@ -99,9 +102,15 @@ def check_site(root):
                 raise SystemExit(f"{path} has invalid JSON-LD: {error}") from error
         pages[path.relative_to(root).as_posix()] = page
 
+    counter = root / "assets/js/count.js"
+    require(counter.is_file() and counter.stat().st_size > 0, f"Missing or empty {counter}")
     images = set()
     for name in ("index.html", "publications/index.html", "repositories/index.html"):
         require(name in pages, f"Missing {name}")
+        require(
+            pages[name].counters == [("https://intlyc.goatcounter.com/count", "/assets/js/count.js")],
+            f"{name} must load the local GoatCounter script exactly once",
+        )
         meta = pages[name].meta
         require(pages[name].json_ld, f"{name} has no JSON-LD")
         image = meta.get("og:image")
