@@ -165,7 +165,43 @@
   window.alFolio = {
     compatBootstrap: false
   };
-</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script data-goatcounter="https://intlyc.goatcounter.com/count" async src="/assets/js/count.js?v=ab565ff6e4e33e2e988f460d8e8d0150"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="/assets/js/back-to-top.js"></script> <script>
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script id="visitor-filter">
+  // Run before the asynchronous counter. Leave its browser opt-out available.
+(function () {
+  var ua = navigator.userAgent || "";
+  var knownAgents =
+    /\b(?:HeadlessChrome|PhantomJS|Chrome-Lighthouse|Google-InspectionTool|facebookexternalhit|ChatGPT-User|AdsBot-Google|Googlebot|bingbot)\b/i;
+  var automated =
+    navigator.webdriver === true ||
+    knownAgents.test(ua) ||
+    /\b[\w.-]*(?:bot|crawler|spider)\//i.test(ua);
+
+  // Match complete recurring combinations. Any one signal is common on its own.
+  var width = window.screen.width;
+  var ref = document.referrer;
+  var win10 = /\bWindows NT 10\.0\b/.test(ua);
+  var chrome = /\b(?:Edg|Edge|OPR|Vivaldi|YaBrowser)\//.test(ua)
+    ? null
+    : /\bChrome\/(\d+)\./.exec(ua);
+  var version = chrome && chrome[1];
+  var recurring =
+    (width === 1024 &&
+      !ref &&
+      version === "83" &&
+      /\bWindows NT 6\.1\b/.test(ua)) ||
+    (width === 800 && !ref && win10 && /\bEdge\/12\./.test(ua)) ||
+    (width === 800 &&
+      win10 &&
+      version === "117" &&
+      /^https?:\/\/bing\.com(?:\/|$)/i.test(ref));
+
+  if (automated || recurring) {
+    window.goatcounter = window.goatcounter || {};
+    window.goatcounter.no_onload = true;
+  }
+})();
+
+</script> <script data-goatcounter="https://intlyc.goatcounter.com/count" async src="/assets/js/count.js?v=ab565ff6e4e33e2e988f460d8e8d0150"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="/assets/js/back-to-top.js"></script> <script>
     addBackToTop();
   </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
 // get the ninja-keys element
