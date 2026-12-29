@@ -61,33 +61,33 @@ class DataUpdateTests(unittest.TestCase):
 
     def test_visitors_exclude_history_once_and_keep_new_visits(self) -> None:
         output = self.root / "visitors.yml"
-        raw = {"SG": 152, "US": 119, "JP": 45, "KR": 41, "CN": 7, "FR": 15}
-        expected = {"SG": 127, "US": 115, "JP": 30, "KR": 13, "CN": 5, "FR": 15}
+        raw = {"SG": 152, "US": 119, "JP": 45, "KR": 41, "CN": 8, "FR": 15}
+        expected = {"SG": 25, "US": 111, "JP": 28, "KR": 4, "CN": 5, "FR": 15}
         with (
             mock.patch.object(update_visitors, "OUTPUT_FILE", output),
             mock.patch.object(update_visitors, "_get_json") as get_json,
             mock.patch.dict(os.environ, {"GOATCOUNTER_TOKEN": "token"}, clear=True),
         ):
             for increment in (0, 0, 3):
-                raw["KR"] = 41 + increment
+                raw["SG"] = 152 + increment
                 get_json.return_value = {
                     "stats": [{"id": code, "count": count} for code, count in raw.items()]
                 }
                 update_visitors.main()
                 data = data_utils.load_yaml_mapping(output)
-                self.assertEqual(update_visitors.validate_snapshot(data), sum(raw.values()) - 74)
+                self.assertEqual(update_visitors.validate_snapshot(data), sum(raw.values()) - 192)
                 counts = {row["country"]: row["visitors"] for row in data["countries"]}
-                self.assertEqual(counts, {**expected, "KR": 13 + increment})
+                self.assertEqual(counts, {**expected, "SG": 25 + increment})
                 self.assertEqual(list(counts.values()), sorted(counts.values(), reverse=True))
 
     def test_visitors_reject_incomplete_history_and_skip_other_periods(self) -> None:
-        rows = [{"country": "SG", "visitors": 26}, {"country": "US", "visitors": 12}]
+        rows = [{"country": "SG", "visitors": 152}, {"country": "US", "visitors": 119}]
         adjust = update_visitors.exclude_historical_visits
         self.assertEqual(adjust(rows, "2027-01-01T00:00:00Z"), rows)
         with self.assertRaises(data_utils.DataValidationError):
             adjust(rows, update_visitors.DEFAULT_START)
         with self.assertRaises(data_utils.DataValidationError):
-            adjust([{"country": "SG", "visitors": 24}], update_visitors.DEFAULT_START)
+            adjust([{"country": "SG", "visitors": 126}], update_visitors.DEFAULT_START)
 
     def test_visitors_labels_cn_as_mainland_china(self) -> None:
         response = {
