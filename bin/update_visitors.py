@@ -27,9 +27,10 @@ RETRYABLE_HTTP_CODES = {404, 408, 425, 429}
 # GoatCounter began collecting data for this site on 2026-08-08. Supplying an
 # explicit start is essential: the API otherwise defaults to only the last week.
 DEFAULT_START = "2026-08-08T00:00:00Z"
-# Combined estimates from the 2026-12-28 and 2026-12-29 self-visit reviews.
+# December 2026 estimates. The US adjustment includes 8 suspected self-visits
+# and 78 separate suspected automated visits reviewed on December 29.
 # Only subtract from fresh, full-period GoatCounter totals, never from a snapshot.
-HISTORICAL_EXCLUSIONS = {"SG": 127, "US": 8, "JP": 17, "KR": 37, "CN": 3}
+HISTORICAL_EXCLUSIONS = {"SG": 127, "US": 8 + 78, "JP": 17, "KR": 37, "CN": 3}
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_FILE = REPO_ROOT / "_data" / "visitors.yml"
 DISPLAY_COUNTRY_OVERRIDES = {"CN": "Mainland China"}

@@ -14,6 +14,7 @@ class Page(HTMLParser):
         self.meta = {}
         self.json_ld = []
         self.counters = []
+        self.visitor_scripts = []
         self.papers = []
         self.repos = []
         self.card = self.link = None
@@ -24,7 +25,10 @@ class Page(HTMLParser):
         classes = set(attrs.get("class", "").split())
         if tag == "script":
             self.in_json = attrs.get("type") == "application/ld+json"
+            if attrs.get("id") == "visitor-filter":
+                self.visitor_scripts.append("filter")
             if "data-goatcounter" in attrs:
+                self.visitor_scripts.append("counter")
                 self.counters.append((attrs["data-goatcounter"], attrs.get("src", "").split("?")[0]))
             if self.in_json:
                 self.json_ld.append("")
@@ -93,6 +97,11 @@ def check_site(root):
         page = Page()
         page.feed(path.read_text(encoding="utf-8"))
         page.close()
+        if page.counters:
+            require(
+                page.visitor_scripts == ["filter", "counter"],
+                f"{path} must filter visits before loading GoatCounter",
+            )
         if "og:url" in page.meta:
             require(page.json_ld, f"{path} has no JSON-LD")
         for data in page.json_ld:

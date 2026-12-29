@@ -2,7 +2,7 @@
   "scripts": {
     "lint:prettier": "prettier . --check",
     "test:data": "python3 -m unittest discover -s test -v",
-    "test:filters": "node --test test/test_publication_filters.cjs",
+    "test:filters": "node --test test/test_publication_filters.cjs test/test_visitor_filters.cjs",
     "test": "npm run test:data && npm run test:filters && npm run lint:prettier"
   },
   "devDependencies": {

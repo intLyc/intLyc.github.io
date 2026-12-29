@@ -62,7 +62,7 @@ class DataUpdateTests(unittest.TestCase):
     def test_visitors_exclude_history_once_and_keep_new_visits(self) -> None:
         output = self.root / "visitors.yml"
         raw = {"SG": 152, "US": 119, "JP": 45, "KR": 41, "CN": 8, "FR": 15}
-        expected = {"SG": 25, "US": 111, "JP": 28, "KR": 4, "CN": 5, "FR": 15}
+        expected = {"SG": 25, "US": 33, "JP": 28, "KR": 4, "CN": 5, "FR": 15}
         with (
             mock.patch.object(update_visitors, "OUTPUT_FILE", output),
             mock.patch.object(update_visitors, "_get_json") as get_json,
@@ -70,14 +70,15 @@ class DataUpdateTests(unittest.TestCase):
         ):
             for increment in (0, 0, 3):
                 raw["SG"] = 152 + increment
+                raw["US"] = 119 + increment
                 get_json.return_value = {
                     "stats": [{"id": code, "count": count} for code, count in raw.items()]
                 }
                 update_visitors.main()
                 data = data_utils.load_yaml_mapping(output)
-                self.assertEqual(update_visitors.validate_snapshot(data), sum(raw.values()) - 192)
+                self.assertEqual(update_visitors.validate_snapshot(data), sum(raw.values()) - 270)
                 counts = {row["country"]: row["visitors"] for row in data["countries"]}
-                self.assertEqual(counts, {**expected, "SG": 25 + increment})
+                self.assertEqual(counts, {**expected, "SG": 25 + increment, "US": 33 + increment})
                 self.assertEqual(list(counts.values()), sorted(counts.values(), reverse=True))
 
     def test_visitors_reject_incomplete_history_and_skip_other_periods(self) -> None:
