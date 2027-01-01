@@ -126,10 +126,17 @@
     &:first-child:nth-last-child(odd) {
       grid-column: 1 / -1;
       --repo-image-width: min(25%, 180px);
+    }
+
+    &:nth-child(4n + 1) {
+      background: #eaf4ff;
+    }
+
+    &:nth-child(4n + 2) {
       background: #fff4e8;
     }
 
-    &:last-child {
+    &:nth-child(4n) {
       background: #eaf8f7;
     }
   }
@@ -150,11 +157,15 @@ html[data-theme="dark"] .repo-group:not(.repo-featured) .repo-summary img {
 html[data-theme="dark"] .repo-featured .repo-card {
   background: #24263f;
 
-  &:first-child:nth-last-child(odd) {
+  &:nth-child(4n + 1) {
+    background: #1b2d45;
+  }
+
+  &:nth-child(4n + 2) {
     background: #352a27;
   }
 
-  &:last-child {
+  &:nth-child(4n) {
     background: #172f36;
   }
 }
