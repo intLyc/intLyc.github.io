@@ -1,11 +1,13 @@
 # Use the exact GitHub repository name for the language and stars lookup.
 # Each paper key links the implementation to its publication in research.yml.
+# Projects without a paper can specify an illustration from assets/img/.
 groups:
   - title: Featured projects
     featured: true
     projects:
       - name: pyemt
-        description: A pure Python implementation of selected MToP algorithms and benchmarks. Run experiments without MATLAB and export results to MToP for analysis.
+        illustration: pyemt.svg
+        description: A pure Python implementation of selected MToP algorithms and benchmarks for evolutionary multitasking.
       - name: GemNES
         paper: li2027gemnes
         languages: [MATLAB, Python]

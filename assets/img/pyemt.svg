@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(4 18)">
+    <path fill="#4183ba" d="M16 14V9Q16 1 32 1T48 9V22A9 9 0 0 1 39 31H25A11 11 0 0 0 14 42V48H10Q1 48 1 32T10 16H32V14Z"/>
+    <path fill="#ffca55" d="M16 14V9Q16 1 32 1T48 9V22A9 9 0 0 1 39 31H25A11 11 0 0 0 14 42V48H10Q1 48 1 32T10 16H32V14Z" transform="rotate(180 32 32)"/>
+    <circle cx="23" cy="8.5" r="2.7" fill="#fff"/>
+    <circle cx="41" cy="55.5" r="2.7" fill="#fff"/>
+  </g>
+  <path d="M75 50h20m-7-7 7 7-7 7" stroke="#8676e1" stroke-width="3"/>
+  <rect x="107" y="17" width="70" height="73" rx="7" fill="#7863dc" opacity=".18"/>
+  <rect x="103" y="11" width="70" height="73" rx="7" fill="#f8f8ff" stroke="#8076d5" stroke-width="2"/>
+  <path d="M103 25v-7a7 7 0 0 1 7-7h56a7 7 0 0 1 7 7v7Z" fill="#7666d8"/>
+  <g fill="#eae9ff">
+    <circle cx="112" cy="18" r="2"/><circle cx="119" cy="18" r="2"/><circle cx="126" cy="18" r="2"/>
+  </g>
+  <path d="M113 41h50m-50 11h50m-50 11h50" stroke="#dedff6" stroke-width="1.4"/>
+  <path d="M113 33v41h51" stroke="#a2a6cb" stroke-width="1.7"/>
+  <path d="M118 36q6 14 13 14t11 6q4 5 19 5" stroke="#8d83e6" stroke-width="3.2"/>
+  <path d="M118 45q6 17 16 17t14 5l13 1" stroke="#28afa8" stroke-width="3.2"/>
+</svg>

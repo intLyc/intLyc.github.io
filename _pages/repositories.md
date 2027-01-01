@@ -32,6 +32,7 @@ nav_order: 4
           {% assign default_languages = stats.language | split: ',' %}
           {% assign languages = project.languages | default: default_languages %}
           {% assign paper = site.data.research.papers[project.paper] %}
+          {% assign illustration = paper.illustration | default: project.illustration %}
           {% assign label = project.label | default: project.name %}
           {% assign code_url = profile | append: '/' | append: project.name %}
           <article class="repo-card" id="{{ project.name }}">
@@ -40,8 +41,8 @@ nav_order: 4
                 <h3>{{ label }}</h3>
                 <p>{{ project.description }}</p>
               </div>
-              {% if paper and paper.illustration and paper.illustration != empty %}
-                <img src="{{ paper.illustration | prepend: '/assets/img/' | relative_url }}" width="180" height="100" alt=""{% unless group.featured %} loading="lazy"{% endunless %}>
+              {% if illustration and illustration != empty %}
+                <img src="{{ illustration | prepend: '/assets/img/' | relative_url }}" width="180" height="100" alt=""{% unless group.featured %} loading="lazy"{% endunless %}>
               {% endif %}
             </div>
             <div class="repo-details">
