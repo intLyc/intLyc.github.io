@@ -4,6 +4,8 @@ groups:
   - title: Featured projects
     featured: true
     projects:
+      - name: pyemt
+        description: A pure Python implementation of selected MToP algorithms and benchmarks. Run experiments without MATLAB and export results to MToP for analysis.
       - name: GemNES
         paper: li2027gemnes
         languages: [MATLAB, Python]
